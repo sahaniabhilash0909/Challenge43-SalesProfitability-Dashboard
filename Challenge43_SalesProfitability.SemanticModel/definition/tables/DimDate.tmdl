@@ -87,6 +87,12 @@ table DimDate
 		summarizeBy: none
 		sourceColumn: IsWeekend
 
+	column Day = DAY ( DimDate[Date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a9c2e14-7b38-4d5f-91e2-3c8a4f6b2d10
+		summarizeBy: none
+
 	partition DimDate = m
 		mode: import
 		source =

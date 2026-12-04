@@ -217,7 +217,8 @@ def page(key, active, kpis=True):
     # Floating Header static kicker & page title + bottom footer
     kicker_txt, title_txt = PAGE_META[key]
     layers.append(htxt(hx + 18, hy + 8, 860, 18, [(kicker_txt, 7.5, SLATE, 'Segoe UI Semibold', True)]))
-    layers.append(htxt(hx + 18, hy + 25, 860, 38, [(title_txt, 18, INK, 'Segoe UI Semibold', True)]))
+    if key != 'profile':
+        layers.append(htxt(hx + 18, hy + 25, 860, 38, [(title_txt, 18, INK, 'Segoe UI Semibold', True)]))
     layers.append(htxt(X0, FOOT_Y + 2, 1260, 18, [(FOOT, 7, MUTED, 'Segoe UI', False)]))
 
     # Top-right Period badge pill
@@ -249,7 +250,7 @@ def page(key, active, kpis=True):
         layers += card_kicker_html(CARDS['ch1']['bridge'], 'PROFIT BRIDGE', 'kEUR · PY to CY',
                                    [('■', CORAL, 'Took margin'), ('■', SLATE_400, 'Added margin'), ('■', SLATE, 'CY total'), ('■', PY_BAR, 'PY total')], leg_y=69)
         layers += card_kicker_html(CARDS['ch1']['month'], 'CONTRIBUTION BY MONTH', 'kEUR · Oct–Jan · CY solid vs PY dotted',
-                                   [('━━', SLATE, 'CY'), ('···', SUBTLE, 'PY'), ('●', SLATE, 'Max'), ('●', CORAL, 'Min')], leg_y=69)
+                                   [('━━', SLATE, 'CY'), ('···', PY_BAR, 'PY'), ('●', SLATE, 'Max'), ('●', CORAL, 'Min')], leg_y=69)
         layers += card_kicker_html(CARDS['ch1']['band'], 'DISCOUNT DEPTH', 'kEUR · click › campaigns',
                                    [('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')], leg_y=69)
         layers += card_kicker_html(CARDS['ch1']['scorecard'] if 'scorecard' in CARDS['ch1'] else CARDS['ch1']['type'],
@@ -338,12 +339,10 @@ def page(key, active, kpis=True):
 
 def drawer():
     d = DRAWER['panel']
-    cl = DRAWER['close']
     svg = ''.join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block;">',
         rect(0, 0, W, H, INK, 0, 0.28),
         rect(d['x'], d['y'], d['w'], d['h'], WHITE, rx=10, stroke=SILVER, sw=1),
-        rect(cl['x'], cl['y'], cl['w'], cl['h'], SURF_MUTED, rx=15, stroke=SILVER, sw=1),
         rect(d['x'] + 24, DRAWER['divider'], d['w'] - 48, 2, SLATE),
         '</svg>',
     ])

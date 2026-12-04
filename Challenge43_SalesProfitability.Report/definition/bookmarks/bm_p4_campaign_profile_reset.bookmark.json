@@ -111,7 +111,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r723391013557",
+                  "name": "r669809993120",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -180,6 +180,12 @@
               "objects": {}
             }
           },
+          "p4_campaign_profile_title": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
           "p4_campaign_profile_facts_txt": {
             "singleVisual": {
               "visualType": "shape",
@@ -216,15 +222,15 @@
               "objects": {}
             }
           },
-          "p4_campaign_profile_zc_daily_m": {
+          "p4_campaign_profile_daily_m": {
             "singleVisual": {
               "visualType": "shape",
               "objects": {}
             }
           },
-          "p4_campaign_profile_zc_daily": {
+          "p4_campaign_profile_daily": {
             "singleVisual": {
-              "visualType": "ZoomChartsFacetChartPaidE77E4ED357DC402ABA005987437CF500",
+              "visualType": "clusteredColumnChart",
               "objects": {}
             }
           },
@@ -249,7 +255,34 @@
               }
             }
           },
-          "p4_campaign_profile_dw_close": {
+          "p4_campaign_profile_dw_close_l": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p4_campaign_profile_dw_close_t": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p4_campaign_profile_dw_close_r": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p4_campaign_profile_dw_close_b": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {},
@@ -280,7 +313,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r152012138502",
+                  "name": "r417696238177",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -317,7 +350,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r384301790400",
+                  "name": "r50107365703",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -354,7 +387,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r355075400900",
+                  "name": "r655826464788",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -391,7 +424,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r321904347002",
+                  "name": "r139824396107",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -428,7 +461,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r395888638260",
+                  "name": "r845186032376",
                   "type": "Categorical",
                   "expression": {
                     "Column": {

@@ -4,10 +4,10 @@
   "position": {
     "x": 902,
     "y": 395,
-    "z": 1900,
+    "z": 2000,
     "height": 609,
     "width": 126,
-    "tabOrder": 1900
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -226,7 +226,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },

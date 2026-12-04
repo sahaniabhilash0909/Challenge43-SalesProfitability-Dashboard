@@ -94,8 +94,9 @@ def qref(f):
     return f"{f[k]['Expression']['SourceRef']['Entity']}.{f[k]['Property']}", f[k]['Property']
 
 
-def query(roles, sort=None):
+def query(roles, sort=None, active_roles=None):
     qs = {}
+    act = set(active_roles or ())
     for r, fields in roles.items():
         ps = []
         for f in fields:
@@ -107,6 +108,8 @@ def query(roles, sort=None):
             d = {'field': fld, 'queryRef': qr, 'nativeQueryRef': nq}
             if disp:
                 d['displayName'] = disp
+            if r in act:
+                d['active'] = True
             ps.append(d)
         qs[r] = {'projections': ps}
     q = {'queryState': qs}

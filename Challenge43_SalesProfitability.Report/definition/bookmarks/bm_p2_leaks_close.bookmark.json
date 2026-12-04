@@ -6,7 +6,10 @@
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "p2_leaks_dw_img",
-      "p2_leaks_dw_close",
+      "p2_leaks_dw_close_l",
+      "p2_leaks_dw_close_t",
+      "p2_leaks_dw_close_r",
+      "p2_leaks_dw_close_b",
       "p2_leaks_dw_filters_hdr",
       "p2_leaks_dw_l_seg",
       "p2_leaks_dw_s_seg",
@@ -40,7 +43,34 @@
               }
             }
           },
-          "p2_leaks_dw_close": {
+          "p2_leaks_dw_close_l": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_leaks_dw_close_t": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_leaks_dw_close_r": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_leaks_dw_close_b": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {},

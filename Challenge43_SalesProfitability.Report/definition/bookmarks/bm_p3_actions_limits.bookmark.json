@@ -6,7 +6,10 @@
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "p3_actions_dw_img",
-      "p3_actions_dw_close",
+      "p3_actions_dw_close_l",
+      "p3_actions_dw_close_t",
+      "p3_actions_dw_close_r",
+      "p3_actions_dw_close_b",
       "p3_actions_dw_limits_hdr",
       "p3_actions_dw_lim_txt",
       "p3_actions_dw_filters_hdr",
@@ -37,7 +40,25 @@
               "objects": {}
             }
           },
-          "p3_actions_dw_close": {
+          "p3_actions_dw_close_l": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "p3_actions_dw_close_t": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "p3_actions_dw_close_r": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "p3_actions_dw_close_b": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {}

@@ -4,10 +4,10 @@
   "position": {
     "x": 1432,
     "y": 148,
-    "z": 3800,
+    "z": 4200,
     "height": 860,
     "width": 424,
-    "tabOrder": 3800
+    "tabOrder": 4200
   },
   "visual": {
     "visualType": "textbox",
@@ -113,7 +113,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Left P&L card compares PY, CY, ΔPY and ΔPY%; right ZoomCharts cards track daily net sales and discount bands.",
+                    "value": "Left P&L card compares PY, CY, ΔPY and ΔPY%; right cards track daily net sales grouped by month & day-of-month and discount bands.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

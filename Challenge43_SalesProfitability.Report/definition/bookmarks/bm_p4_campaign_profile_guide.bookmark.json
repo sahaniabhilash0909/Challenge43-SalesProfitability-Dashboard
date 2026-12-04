@@ -6,7 +6,10 @@
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "p4_campaign_profile_dw_img",
-      "p4_campaign_profile_dw_close",
+      "p4_campaign_profile_dw_close_l",
+      "p4_campaign_profile_dw_close_t",
+      "p4_campaign_profile_dw_close_r",
+      "p4_campaign_profile_dw_close_b",
       "p4_campaign_profile_dw_guide_hdr",
       "p4_campaign_profile_dw_g_txt",
       "p4_campaign_profile_dw_filters_hdr",
@@ -37,7 +40,25 @@
               "objects": {}
             }
           },
-          "p4_campaign_profile_dw_close": {
+          "p4_campaign_profile_dw_close_l": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "p4_campaign_profile_dw_close_t": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "p4_campaign_profile_dw_close_r": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "p4_campaign_profile_dw_close_b": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {}

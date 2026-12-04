@@ -2529,7 +2529,13 @@ table _Measures
 			            MINX ( ALLSELECTED ( DimDate[Date] ), DIVIDE ( [Contribution Profit], 1000 ) ),
 			            MINX ( ALLSELECTED ( DimDate[Season Month], DimDate[SeasonMonthSort] ), DIVIDE ( [Contribution Profit], 1000 ) )
 			        )
-			    RETURN IF ( NOT ISBLANK ( v ) && v = mn, v ),
+			    VAR mx =
+			        IF (
+			            ISINSCOPE ( DimDate[Date] ),
+			            MAXX ( ALLSELECTED ( DimDate[Date] ), DIVIDE ( [Contribution Profit], 1000 ) ),
+			            MAXX ( ALLSELECTED ( DimDate[Season Month], DimDate[SeasonMonthSort] ), DIVIDE ( [Contribution Profit], 1000 ) )
+			        )
+			    RETURN IF ( NOT ISBLANK ( v ) && v = mn && mn < mx, v ),
 			    'Scope'[Scope] = "AC"
 			)
 		formatString: \€#,0.0\k;−\€#,0.0\k;\€0.0\k
@@ -2539,6 +2545,48 @@ table _Measures
 	measure 'Title Campaign Scorecard AC' = CALCULATE ( [Title Campaign Scorecard], 'Scope'[Scope] = "AC" )
 		displayFolder: 14 IBCS text
 		lineageTag: 5b4c8e2a-91d4-4a7f-8f3c-2d1e6b9a4c72
+
+	measure 'Profile Page Title' =
+			VAR c = SELECTEDVALUE ( DimCampaign[Campaign] )
+			VAR t = SELECTEDVALUE ( DimCampaign[Campaign Type] )
+			VAR sel = COALESCE ( c, t )
+			RETURN IF ( ISBLANK ( sel ), "Campaign Profile", "Campaign Profile - " & sel )
+		displayFolder: 10 Titles\Drillthrough
+		lineageTag: 4e8b7d31-9c2a-4f16-a50e-7b2f8c1d9e40
+
+	measure 'Axis Month Max k' =
+			VAR _pts =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( DimDate[Season Month] ),
+			            "@ac", [Contribution AC k],
+			            "@py", [Contribution PY k]
+			        ),
+			        NOT ISBLANK ( [@ac] ) || NOT ISBLANK ( [@py] )
+			    )
+			VAR _hi = MAXX ( _pts, IF ( ISBLANK ( [@py] ), [@ac], IF ( ISBLANK ( [@ac] ), [@py], MAX ( [@ac], [@py] ) ) ) )
+			VAR _lo = MINX ( _pts, IF ( ISBLANK ( [@py] ), [@ac], IF ( ISBLANK ( [@ac] ), [@py], MIN ( [@ac], [@py] ) ) ) )
+			VAR _span = MAX ( _hi - _lo, MAX ( ABS ( _hi ), ABS ( _lo ) ) * 0.25 )
+			RETURN IF ( ISBLANK ( _hi ), BLANK (), _hi + MAX ( _span * 0.30, 0.5 ) )
+		displayFolder: 16 V8\Monthly
+		lineageTag: 9c4d1f2a-6e8b-4a31-b509-2f7e3c8a1d42
+
+	measure 'Axis Month Min k' =
+			VAR _pts =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( DimDate[Season Month] ),
+			            "@ac", [Contribution AC k],
+			            "@py", [Contribution PY k]
+			        ),
+			        NOT ISBLANK ( [@ac] ) || NOT ISBLANK ( [@py] )
+			    )
+			VAR _hi = MAXX ( _pts, IF ( ISBLANK ( [@py] ), [@ac], IF ( ISBLANK ( [@ac] ), [@py], MAX ( [@ac], [@py] ) ) ) )
+			VAR _lo = MINX ( _pts, IF ( ISBLANK ( [@py] ), [@ac], IF ( ISBLANK ( [@ac] ), [@py], MIN ( [@ac], [@py] ) ) ) )
+			VAR _span = MAX ( _hi - _lo, MAX ( ABS ( _hi ), ABS ( _lo ) ) * 0.25 )
+			RETURN IF ( ISBLANK ( _lo ), BLANK (), _lo - MAX ( _span * 0.25, 0.5 ) )
+		displayFolder: 16 V8\Monthly
+		lineageTag: 3a7e8b15-2d94-4c6f-812e-5b9a4d6c0f18
 
 	column x
 		isHidden

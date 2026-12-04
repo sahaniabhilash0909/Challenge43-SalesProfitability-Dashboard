@@ -161,23 +161,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Contribution AC"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {
@@ -332,7 +315,7 @@
             "fillColorOpacity1": {
               "expr": {
                 "Literal": {
-                  "Value": "85L"
+                  "Value": "100L"
                 }
               }
             },
@@ -662,6 +645,38 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Consolas'''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2D3142'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'normal'"
+                }
+              }
+            },
             "show1": {
               "expr": {
                 "Literal": {
@@ -683,10 +698,35 @@
                 }
               }
             },
+            "fontFamily1": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Consolas'''"
+                }
+              }
+            },
             "fontSize1": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "fontColor1": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2D3142'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontStyle1": {
+              "expr": {
+                "Literal": {
+                  "Value": "'normal'"
                 }
               }
             },
@@ -718,10 +758,35 @@
                 }
               }
             },
+            "fontFamily2": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Consolas'''"
+                }
+              }
+            },
             "fontSize2": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "fontColor2": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2D3142'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontStyle2": {
+              "expr": {
+                "Literal": {
+                  "Value": "'normal'"
                 }
               }
             },
@@ -1090,7 +1155,7 @@
             "lastVersionUpdated": {
               "expr": {
                 "Literal": {
-                  "Value": "1795663860000D"
+                  "Value": "1796358600000D"
                 }
               }
             }
@@ -1436,6 +1501,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },

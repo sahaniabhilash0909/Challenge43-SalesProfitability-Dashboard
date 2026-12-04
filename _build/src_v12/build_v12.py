@@ -162,9 +162,9 @@ def kpi_strip_v12(p, name, items):
                 'paddingUniform': L(10),
                 'paddingIndividual': L(True),
                 'topMargin': L(10),
-                'bottomMargin': L(10),
-                'leftMargin': L(14),
-                'rightMargin': L(10),
+                'bottomMargin': L(8),
+                'leftMargin': L(12),
+                'rightMargin': L(8),
             },
             'selector': {'id': 'default'},
         }],
@@ -180,7 +180,7 @@ def kpi_strip_v12(p, name, items):
                 'topMargin': L(0),
                 'bottomMargin': L(0),
                 'leftMargin': L(0),
-                'rightMargin': L(6),
+                'rightMargin': L(2),
             },
             'selector': {'id': 'default'},
         }],
@@ -191,7 +191,7 @@ def kpi_strip_v12(p, name, items):
                     'show': L(True),
                     'position': L('aboveValue'),
                     'fontFamily': L(FONT_SB),
-                    'fontSize': D(8.5),
+                    'fontSize': D(8),
                     'fontColor': col(MUTED),
                     'horizontalAlignment': L('left'),
                     'textWrap': L(False),
@@ -222,7 +222,7 @@ def kpi_strip_v12(p, name, items):
             'properties': {
                 'position': L('below'),
                 'arrangement': L('rows'),
-                'style': L('tabular'),
+                'style': L('sentence'),
                 'horizontalAlignment': L('left'),
                 'verticalAlignment': L('top'),
                 'labelSpace': D(2),
@@ -237,7 +237,7 @@ def kpi_strip_v12(p, name, items):
             {'properties': {'show': L(False)}, 'selector': {'id': 'default'}},
         ],
         'referenceLabelValue': [
-            {'properties': {'show': L(True)}, 'selector': {'id': 'default'}},
+            {'properties': {'show': L(True), 'textWrap': L(False)}, 'selector': {'id': 'default'}},
         ],
         'trendVisualLibrary': [
             {'properties': {'show': L(True)}},
@@ -253,7 +253,7 @@ def kpi_strip_v12(p, name, items):
                     'topMargin': L(12),
                     'rightMargin': L(4),
                     'bottomMargin': L(4),
-                    'leftMargin': L(6),
+                    'leftMargin': L(4),
                 },
                 'selector': {'id': 'default'},
             },
@@ -330,7 +330,7 @@ def bar_obj(cat_axis, pad, start=None, end=None, fill=None, fill_m=None, labels=
          'valueAxis': [{'properties': va}],
          'categoryAxis': props(show=L(cat_axis), fontSize=D(lsize), labelColor=col(cat_col), fontFamily=L(FONT), showAxisTitle=L(False),
                                innerPadding=D(pad), maxMarginFactor=D(45), preferredCategoryWidth=D(10)),
-         'labels': props(show=L(labels), fontSize=D(8), color=col(INK), fontFamily=L(NUM))}
+         'labels': props(show=L(labels), fontSize=D(8.5), bold=L(False), color=col(INK), fontFamily=L(NUM))}
     if units is not None:
         o['labels'][0]['properties']['labelDisplayUnits'] = D(units)
     if prec is not None:
@@ -382,7 +382,7 @@ def table(p, name, blk, cat, label_w, cols, sort, rows, anchor, tt=True, y_off=8
         if k == 'stack':
             o = bar_obj(True, pad_bar, c.get('start'), c.get('end'))
             o['dataPoint'] = [{'properties': {'fill': col(cc)}, 'selector': {'metadata': f'_Measures.{mm}'}} for mm, cc, _ in c['series']]
-            lab = [{'properties': {'show': L(True), 'fontSize': D(8.5), 'color': col(INK), 'fontFamily': L(NUM), 'labelOverflow': L(True)}}]
+            lab = [{'properties': {'show': L(True), 'fontSize': D(8.5), 'bold': L(False), 'color': col(INK), 'fontFamily': L(NUM), 'labelOverflow': L(True)}}]
             for mm, _, lc in c['series']:
                 if not lc:
                     lab.append({'properties': {'show': L(False)}, 'selector': {'metadata': f'_Measures.{mm}'}})
@@ -499,15 +499,25 @@ def refline_acpy(c_py=INK, c_ac=SLATE_400, pad_lr=False, bar_w_pct=46, marker_w_
     o['seriesValueLabelsDefault'] = [{
         'properties': {
             'seriesValueLabelSettingSelector': L('s2'),
+            'fontFamily': L(NUM),
+            'fontSize': D(8.5),
+            'fontColor': col(INK),
+            'fontStyle': L('normal'),
             'show1': L(False),
             'useDefaults1': L(False),
             'valueLabelPosition1': L('outside'),
-            'fontSize1': D(9),
+            'fontFamily1': L(NUM),
+            'fontSize1': D(8.5),
+            'fontColor1': col(INK),
+            'fontStyle1': L('normal'),
             'backgroundColorOpacity1': L(0),
             'show2': L(True),
             'useDefaults2': L(False),
             'valueLabelPosition2': L('outside'),
-            'fontSize2': D(9),
+            'fontFamily2': L(NUM),
+            'fontSize2': D(8.5),
+            'fontColor2': col(INK),
+            'fontStyle2': L('normal'),
             'backgroundColorOpacity2': L(0),
         }
     }]
@@ -537,7 +547,7 @@ def overlap_cy_py_cols(c_py=PY_BAR, c_cy=SLATE, py_w=84, cy_w=52):
         'stack1': L('s1'),
         'type1': L('columns'),
         'fillColor1': col(c_py),
-        'fillColorOpacity1': L(85),
+        'fillColorOpacity1': L(100),
         'widthScale1': L(py_w),
         'zIndex1': L(5),
         'columnLineWidth1': L(0),
@@ -561,15 +571,25 @@ def overlap_cy_py_cols(c_py=PY_BAR, c_cy=SLATE, py_w=84, cy_w=52):
     o['seriesValueLabelsDefault'] = [{
         'properties': {
             'seriesValueLabelSettingSelector': L('s2'),
+            'fontFamily': L(NUM),
+            'fontSize': D(8.5),
+            'fontColor': col(INK),
+            'fontStyle': L('normal'),
             'show1': L(False),
             'useDefaults1': L(False),
             'valueLabelPosition1': L('outside'),
-            'fontSize1': D(9),
+            'fontFamily1': L(NUM),
+            'fontSize1': D(8.5),
+            'fontColor1': col(INK),
+            'fontStyle1': L('normal'),
             'backgroundColorOpacity1': L(0),
             'show2': L(True),
             'useDefaults2': L(False),
             'valueLabelPosition2': L('outside'),
-            'fontSize2': D(9),
+            'fontFamily2': L(NUM),
+            'fontSize2': D(8.5),
+            'fontColor2': col(INK),
+            'fontStyle2': L('normal'),
             'backgroundColorOpacity2': L(0),
         }
     }]
@@ -602,21 +622,41 @@ GUIDES = {
     'ch3': [('Projected callout & upside bar.', 'Top-left dashed Slate-50 card shows combined indicative upside; below it, upside ranked by move and analytical guardrails.'),
             ('Action rails (ACT-01 to ACT-04).', 'Each move pairs live DAX evidence, a deep-link back to Chapter 1 or 2, indicative €k upside, and a pilot test protocol.')],
     'profile': [('Drill-through profile.', 'Filtered to the campaign or campaign type you right-clicked from Chapter 1 or Chapter 2.'),
-                ('P&L & daily/discount drills.', 'Left P&L card compares PY, CY, ΔPY and ΔPY%; right ZoomCharts cards track daily net sales and discount bands.')],
+                ('P&L & daily/discount drills.', 'Left P&L card compares PY, CY, ΔPY and ΔPY%; right cards track daily net sales grouped by month & day-of-month and discount bands.')],
 }
 
 
 def drawer(p, pid, guide_lines):
     g = {'common': [], 'filters': [], 'guide': [], 'limits': []}
     g['common'].append(resimg(p, f'{pid}_dw_img', 0, 0, W, H, 'overlay_drawer_c43.png', hidden=True)['name'])
-    c = DRAWER['close']
-    g['common'].append(tbutton(p, f'{pid}_dw_close', c['x'], c['y'], c['w'], c['h'], 'Close  ✕', lbm(f'bm_{pid}_close'), BODY, INK, size=8.5, hidden=True, tip='Close panel')['name'])
+
+    def _overlay_close(suffix, x, y, w, h):
+        objs = {
+            'icon': [{'properties': {'shapeType': L('blank')}, 'selector': {'id': 'default'}}, {'properties': {'show': L(False)}}],
+            'text': [{'properties': {'show': L(False)}}],
+            'fill': [{'properties': {'show': L(False)}}],
+            'outline': [{'properties': {'show': L(False)}}],
+            'glow': [{'properties': {'show': L(False)}}],
+            'shadow': [{'properties': {'show': L(False)}}],
+        }
+        c = vco(header=False, pad=(0, 0, 0, 0), link=lbm(f'bm_{pid}_close'), tooltip=False)
+        c['visualLink'][0]['properties']['tooltip'] = L('Click outside panel to close')
+        return p.add(f'{pid}_dw_close_{suffix}', 'actionButton', x, y, w, h, objects=objs, vco_=c, hidden=True)['name']
+
+    px, py, pw, ph = DR['x'], DR['y'], DR['w'], DR['h']
+    for suf, ox, oy, ow, oh in [
+        ('l', 0, 0, px, H),
+        ('t', px, 0, W - px, py),
+        ('r', px + pw, py, W - (px + pw), ph),
+        ('b', px, py + ph, W - px, H - (py + ph)),
+    ]:
+        g['common'].append(_overlay_close(suf, ox, oy, ow, oh))
 
     def hdr(kind, title, sub):
-        g[kind].append(textbox(p, f'{pid}_dw_{kind}_hdr', DX, DR['y'] + 14, 340, 50,
+        g[kind].append(textbox(p, f'{pid}_dw_{kind}_hdr', DX, DR['y'] + 14, DW, 50,
                                [[run(title, 13, INK, FONT_SB, True)], [run(sub, 8, MUTED)]], hidden=True)['name'])
 
-    hdr('filters', 'More filters', 'Apply across all chapters  ·  Season & Channel are in the left rail')
+    hdr('filters', 'More filters', 'Apply across all chapters  ·  Click outside to close')
     y = 148
     for key, label, field, cols, rows in [('seg', 'CUSTOMER SEGMENT', 'FactSales.Customer Segment', 2, 2),
                                           ('city', 'MARKET', 'DimLocation.City', 4, 2),
@@ -675,7 +715,8 @@ mc_x, mc_y, mc_w, mc_h = C['month']
 m_leg_y = card_head(p, f'{pid}_month', C['month'], 'Title Month AC', 'CONTRIBUTION BY MONTH', 'kEUR · Oct–Jan · CY solid vs PY dotted')
 month_objs = {
     'legend': props(show=L(False)),
-    'valueAxis': props(show=L(False), gridlineShow=L(False), showAxisTitle=L(False)),
+    'valueAxis': props(show=L(False), gridlineShow=L(False), showAxisTitle=L(False),
+                       start=M('Axis Month Min k'), end=M('Axis Month Max k')),
     'categoryAxis': props(show=L(True), fontSize=D(8.5), labelColor=col(MUTED), fontFamily=L(NUM), showAxisTitle=L(False)),
     'lineStyles': [
         {'properties': {'showMarker': L(True)}},
@@ -689,18 +730,19 @@ month_objs = {
          'selector': {'metadata': '_Measures.Month Contrib Min AC k'}},
     ],
     'dataPoint': [
-        {'properties': {'fill': col(SUBTLE)}, 'selector': {'metadata': '_Measures.Contribution PY k'}},
+        {'properties': {'fill': col(PY_BAR)}, 'selector': {'metadata': '_Measures.Contribution PY k'}},
         {'properties': {'fill': col(SLATE)}, 'selector': {'metadata': '_Measures.Contribution AC k'}},
         {'properties': {'fill': col(SLATE)}, 'selector': {'metadata': '_Measures.Month Contrib Max AC k'}},
         {'properties': {'fill': col(CORAL)}, 'selector': {'metadata': '_Measures.Month Contrib Min AC k'}},
     ],
     'labels': [
-        {'properties': {'show': L(True), 'fontFamily': L(NUM), 'fontSize': D(9.5), 'bold': L(True), 'labelDisplayUnits': D(1), 'enableBackground': L(False)}},
+        {'properties': {'show': L(True), 'fontFamily': L(NUM), 'fontSize': D(8.5), 'bold': L(False), 'color': col(INK), 'labelDisplayUnits': D(1),
+                        'labelOverflow': L(True), 'enableBackground': L(True), 'backgroundColor': col(WHITE), 'backgroundTransparency': D(10)}},
         {'properties': {'showSeries': L(False)}, 'selector': {'metadata': '_Measures.Contribution PY k'}},
         {'properties': {'showSeries': L(False)}, 'selector': {'metadata': '_Measures.Contribution AC k'}},
-        {'properties': {'showSeries': L(True), 'color': col(SLATE), 'labelPosition': L('Above')},
+        {'properties': {'showSeries': L(True), 'color': col(INK), 'labelPosition': L('Above')},
          'selector': {'metadata': '_Measures.Month Contrib Max AC k'}},
-        {'properties': {'showSeries': L(True), 'color': col(CORAL_TEXT), 'labelPosition': L('Above')},
+        {'properties': {'showSeries': L(True), 'color': col(INK), 'labelPosition': L('Under')},
          'selector': {'metadata': '_Measures.Month Contrib Min AC k'}},
     ],
 }
@@ -710,7 +752,7 @@ p.add(f'{pid}_month', 'areaChart', mc_x + 12, mc_y + m_leg_y + 24, mc_w - 24, mc
                      ('#Month Contrib Max AC k', 'Max'), ('#Month Contrib Min AC k', 'Min')],
                'Tooltips': TIPS_C + [('#Net Sales per Day AC', 'Net sales / day CY')]},
               sort=[('DimDate.Season Month', 'Ascending')]),
-      objects=month_objs, vco_=vco(header=True, pad=(6, 0, 6, 6), tooltip_page=TT_PAGE))
+      objects=month_objs, vco_=vco(header=True, pad=(4, 2, 10, 10), tooltip_page=TT_PAGE))
 
 zc_chart(p, f'{pid}_zc_band', 'combo', C['band'],
          {'Category': ['FactSales.Discount Band', 'DimCampaign.Campaign Type'],
@@ -798,7 +840,8 @@ zc_chart(p, f'{pid}_zc_donut', 'donut', C['donut'],
          'Title Segment AC', 'SEGMENTS › CHANNELS', 'click segment › channel split',
          extra={'legend': props(show=L(True), displayMode=L('inline'), position=L('top'), alignHorizontal=L('left'),
                                 markerShape=L('square'), markerSize=L(8), fontSize=D(8), fontFamily=L(FONT),
-                                fontColor=col(MUTED), labelMode=L('name'))})
+                                fontColor=col(MUTED), labelMode=L('name')),
+                'outsideLabels': props(fontFamily=L(NUM), fontSize=D(8.5), fontColor=col(INK), fontStyle=L('normal'))})
 
 city_cat_colors = json.dumps({
     'source': 'DimLocation.City',
@@ -870,11 +913,13 @@ for i, (code, ev, pot, src) in enumerate(MOVES):
 
 drawers['ch3'] = drawer(p, pid, GUIDES['ch3'])
 
-# ================================================================== Campaign profile (drill-through, 2 ZoomCharts)
+# ================================================================== Campaign profile (drill-through, 1 native daily bar + 1 ZoomCharts)
 pid = PID['profile']
 p = Page(pid, 'Campaign profile', BG['profile'], drill=[('DimCampaign', 'Campaign Type'), ('DimCampaign', 'Campaign')]); pages['profile'] = p; C = CARDS['profile']
 sidebar(p, pid, 'ch1')
 header(p, pid, 'DRILL-THROUGH  ·  CAMPAIGN PROFILE', 'Campaign profile', 'Title Drill AC', back=True)
+hx, hy, _, _ = HEADER
+textcard(p, f'{pid}_title', hx + 18, hy + 24, 860, 38, 'Profile Page Title', size=18, color=INK, font=FONT_SB, wrap=False, bold=True)
 
 fx_, fy_, fw_, fh_ = C['facts']
 textcard(p, f'{pid}_facts_txt', fx_ + 18, fy_ + 34, fw_ - 36, 62, 'Drill Campaign Facts', size=9.5, color=BODY, font=FONT, wrap=True)
@@ -892,12 +937,33 @@ table(p, f'{pid}_pnl', C['pnl'], 'PnL Lines.Label', 134,
        {'kind': 'pin', 'hdr': 'ΔPY %', 'w': 126, 'm': 'PL ΔPY%', 'label': 'ΔPY %', 'fill_m': 'Colour PL Δ', 'start': 'Axis PL Δ% Start', 'end': 'Axis PL Δ% End'}],
       [('PnL Lines.Label', 'Ascending')], rows=10, anchor='Anchor PL', tt=False, y_off=pl_leg_y + 46, hdr_y_off=pl_leg_y + 24)
 
-zc_chart(p, f'{pid}_zc_daily', 'combo', C['daily'],
-         {'Category': ['DimDate.Date'], 'Values1': [('#Net Sales PY', 'PY')], 'Values2': [('#Net Sales AC', 'CY')],
-          'Tooltips': [('#Contribution AC', 'Contribution CY'), ('#Margin AC', 'Margin CY')]},
-         'Title Peak Day', 'NET SALES PER TRADING DAY', 'kEUR · daily trading',
-         extra=overlap_cy_py_cols(PY_BAR, SLATE, py_w=90, cy_w=56),
-         legend=[('■', SLATE, 'CY net sales'), ('■', PY_BAR, 'PY net sales')])
+dx, dy, dw, dh = C['daily']
+daily_leg_y = card_head(p, f'{pid}_daily', C['daily'], 'Title Peak Day', 'NET SALES PER TRADING DAY', 'kEUR · daily trading')
+daily_objs = {
+    'layout': props(clusteredGapOverlaps=L(True), clusteredGapSize=D(60), clusteredGapOverlapReverse=L(False)),
+    'legend': props(show=L(False)),
+    'categoryAxis': props(show=L(True), axisType=L('Categorical'), concatenateLabels=L(False), fontSize=D(8.5),
+                          labelColor=col(MUTED), fontFamily=L(NUM), showAxisTitle=L(False),
+                          preferredCategoryWidth=D(24), innerPadding=D(25)),
+    'valueAxis': props(show=L(True), gridlineShow=L(True), gridlineColor=col(HAIR), gridlineStyle=L('dotted'),
+                       fontSize=D(8), labelColor=col(SUBTLE), fontFamily=L(NUM), showAxisTitle=L(False)),
+    'labels': [
+        {'properties': {'show': L(True), 'fontFamily': L(NUM), 'fontSize': D(8.5), 'bold': L(False), 'color': col(INK), 'enableBackground': L(False)}},
+        {'properties': {'showSeries': L(False)}, 'selector': {'metadata': '_Measures.Net Sales PY'}},
+        {'properties': {'showSeries': L(True), 'color': col(INK)}, 'selector': {'metadata': '_Measures.Net Sales AC'}},
+    ],
+    'dataPoint': [
+        {'properties': {'fill': col(PY_BAR), 'borderShow': L(False)}, 'selector': {'metadata': '_Measures.Net Sales PY'}},
+        {'properties': {'fill': col(SLATE), 'borderShow': L(False)}, 'selector': {'metadata': '_Measures.Net Sales AC'}},
+    ],
+}
+p.add(f'{pid}_daily', 'clusteredColumnChart', dx + 12, dy + daily_leg_y + 23, dw - 24, dh - (daily_leg_y + 31),
+      q=query({'Category': ['DimDate.Season Month', 'DimDate.Day'],
+               'Y': [('#Net Sales PY', 'PY'), ('#Net Sales AC', 'CY')],
+               'Tooltips': [('#Contribution AC', 'Contribution CY'), ('#Margin AC', 'Margin CY')]},
+              sort=[('DimDate.Season Month', 'Ascending'), ('DimDate.Day', 'Ascending')],
+              active_roles={'Category'}),
+      objects=daily_objs, vco_=vco(header=True, pad=(4, 0, 4, 4), tooltip=True))
 
 zc_chart(p, f'{pid}_zc_band', 'combo', C['band'],
          {'Category': ['FactSales.Discount Band'], 'Values1': [('#Contribution PY', 'PY')], 'Values2': [('#Contribution AC', 'CY')],

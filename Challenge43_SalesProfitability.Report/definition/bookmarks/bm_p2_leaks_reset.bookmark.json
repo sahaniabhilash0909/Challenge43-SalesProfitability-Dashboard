@@ -111,7 +111,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r449232134159",
+                  "name": "r943622857879",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -255,7 +255,34 @@
               }
             }
           },
-          "p2_leaks_dw_close": {
+          "p2_leaks_dw_close_l": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_leaks_dw_close_t": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_leaks_dw_close_r": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p2_leaks_dw_close_b": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {},
@@ -286,7 +313,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r895838127906",
+                  "name": "r115376611682",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -323,7 +350,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r970876855161",
+                  "name": "r751621452067",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -360,7 +387,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r81432369212",
+                  "name": "r261243728446",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -397,7 +424,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r186597575233",
+                  "name": "r67043376312",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -434,7 +461,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "r437687451672",
+                  "name": "r151166193732",
                   "type": "Categorical",
                   "expression": {
                     "Column": {

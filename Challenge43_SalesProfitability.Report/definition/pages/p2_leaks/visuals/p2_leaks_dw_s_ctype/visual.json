@@ -4,10 +4,10 @@
   "position": {
     "x": 1428,
     "y": 522,
-    "z": 3500,
+    "z": 3800,
     "height": 76,
     "width": 432,
-    "tabOrder": 3500
+    "tabOrder": 3800
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -309,6 +309,11 @@
           "selector": {
             "id": "default"
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
