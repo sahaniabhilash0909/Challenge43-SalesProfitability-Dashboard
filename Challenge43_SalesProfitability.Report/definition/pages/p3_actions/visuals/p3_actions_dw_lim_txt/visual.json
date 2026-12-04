@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_actions_dw_lim_txt",
   "position": {
     "x": 1432,
     "y": 148,
-    "z": 4700,
+    "z": 4800,
     "height": 860,
     "width": 424,
-    "tabOrder": 4700
+    "tabOrder": 4800
   },
   "visual": {
     "visualType": "textbox",
@@ -28,7 +28,77 @@
                     }
                   },
                   {
-                    "value": " Three October–January holiday windows (2023/24, 2024/25, 2025/26) across eight European city markets. 2023/24 has no PY.",
+                    "value": " Three October\u2013January holiday windows (2023/24, 2024/25, 2025/26) across eight European city markets.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "5pt",
+                      "color": "#2D3142"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2023/24 has no prior season.",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#2D3142",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " It is the first season in the data, so when you select it every KPI card reads \"Prior season unavailable\" and the PY lines, PY bars and year-over-year deltas are dropped rather than shown as zero.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "5pt",
+                      "color": "#2D3142"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Four moves, four scenarios.",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#2D3142",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " The upside figures on Chapter 3 are independent single-move scenarios. They share sales lines (the 20%+ discount lines also contain the New Year, online-electronics and apparel lines), so adding them overstates the total.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -98,7 +168,7 @@
                     }
                   },
                   {
-                    "value": " = net sales − product cost − fulfilment − payment fees − return handling − allocated campaign spend. It excludes overhead, interest and tax.",
+                    "value": " = net sales \u2212 product cost \u2212 fulfilment \u2212 payment fees \u2212 return handling \u2212 allocated campaign spend. It excludes overhead, interest and tax.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -203,7 +273,7 @@
                     }
                   },
                   {
-                    "value": " = discount € ÷ gross sales €. Returns carry no return date; refunds count against the original sale.",
+                    "value": " = discount \u20ac \u00f7 gross sales \u20ac. Returns carry no return date; refunds count against the original sale.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -370,7 +440,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

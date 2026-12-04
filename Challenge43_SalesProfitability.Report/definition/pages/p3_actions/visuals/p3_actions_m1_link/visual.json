@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_actions_m1_link",
   "position": {
     "x": 912,
     "y": 534,
-    "z": 2000,
+    "z": 2100,
     "height": 36,
-    "width": 300,
-    "tabOrder": 2000
+    "width": 330,
+    "tabOrder": 2100
   },
   "visual": {
     "visualType": "actionButton",
@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See evidence in Chapter 2  →'"
+                  "Value": "'View online electronics margin  \u2192'"
                 }
               }
             },
@@ -74,7 +74,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -328,27 +328,28 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'PageNavigation'"
+                  "Value": "'Bookmark'"
                 }
               }
             },
-            "navigationSection": {
+            "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'p2_leaks'"
+                  "Value": "'bm_ev_act_02'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open Chapter 2'"
+                  "Value": "'Open Chapter 2 filtered to Online \u00b7 Electronics'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

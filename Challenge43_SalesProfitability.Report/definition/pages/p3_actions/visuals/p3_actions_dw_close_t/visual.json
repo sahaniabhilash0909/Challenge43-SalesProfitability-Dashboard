@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_actions_dw_close_t",
   "position": {
     "x": 1408,
     "y": 0,
-    "z": 3000,
+    "z": 3100,
     "height": 56,
     "width": 512,
-    "tabOrder": 3000
+    "tabOrder": 3100
   },
   "visual": {
     "visualType": "actionButton",
@@ -278,7 +278,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

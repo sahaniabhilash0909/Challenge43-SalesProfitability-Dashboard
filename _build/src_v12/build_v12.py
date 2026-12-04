@@ -21,7 +21,7 @@ FOOT = ('Source: FP20 Analytics Challenge 43 (synthetic data)  ·  CY = selected
         'Blue Slate = CY/favorable, Coral = adverse/leak  ·  contribution excludes overhead, interest & tax')
 
 
-def slabel(txt, size=7.5, color=MUTED):
+def slabel(txt, size=8, color=MUTED):
     return run(txt.upper(), size, color, FONT_SB, True)
 
 
@@ -39,12 +39,16 @@ def sidebar(p, pid, active):
     cx, cy, cw, ch = CHANNEL_BOX
     sidebar_chips(p, f'{pid}_chip_channel', cx, cy, cw, ch, 'FactSales.Sales Channel', 'sync_channel', 1, rows=2, size=8.5)
 
+    # Captions carry a live count of the drawer filters that are on, so a selection stays
+    # visible on the rail once the More filters panel closes.
     fx, fy, fw, fh = FILTERS_BTN
     tbutton(p, f'{pid}_btn_filters', fx + 34, fy, fw - 38, fh, 'More filters', lbm(f'bm_{pid}_filters'),
-            WHITE, SLATE_100, size=9, tip='Segment, market, category, campaign type, discount band', align='left')
+            WHITE, SLATE_100, size=9.5, tip='Segment, market, category, campaign type, discount band', align='left',
+            text_measure='Filters Button Label')
     rx_, ry_, rw, rh = RESET_BTN
     tbutton(p, f'{pid}_btn_reset', rx_ + 34, ry_, rw - 38, rh, 'Reset all', lbm(f'bm_{pid}_reset'),
-            SLATE_100, WHITE, size=9, tip='Clear every filter: CY returns to latest season', align='left')
+            SLATE_100, WHITE, size=9.5, tip='Clear every filter: CY returns to latest season', align='left',
+            text_measure='Reset Button Label')
 
     tbutton(p, f'{pid}_btn_guide', SB_X + 38, INFO_Y[0], SB_IW - 40, 38, 'How to read', lbm(f'bm_{pid}_guide'),
             SLATE_200, WHITE, size=9, tip='How to read charts & Slate-Coral notation', align='left')
@@ -55,8 +59,9 @@ def sidebar(p, pid, active):
 def header(p, pid, kicker, title, msg_m, nxt=None, back=False):
     hx, hy, hw, _ = HEADER
     px_, py_, pw, ph = PERIOD_PILL
-    textcard(p, f'{pid}_period', px_ + 10, py_ + 3, pw - 20, ph - 6, 'Period Short', size=8, color=BODY, font=NUM, wrap=False, align='center')
-    textcard(p, f'{pid}_filt', hx + hw - 18 - 736, hy + 41, 736, 18, 'Filters Line', size=7.5, color=MUTED, wrap=False, align='right')
+    textcard(p, f'{pid}_period', px_ + 10, py_ + 3, pw - 20, ph - 6, 'Period Short', size=8.5, color=BODY, font=NUM, wrap=False, align='center')
+    # Active-filter line sits on the same row as the page title, at body-text size and contrast.
+    textcard(p, f'{pid}_filt', hx + hw - 18 - 980, hy + 40, 980, 20, 'Filters Line', size=9, color=BODY, font=FONT_SB, wrap=False, align='right')
 
     mx, my, mw, mh = MSG
     msg_w = mw - 134 if back else mw - 30
@@ -191,10 +196,11 @@ def kpi_strip_v12(p, name, items):
                     'show': L(True),
                     'position': L('aboveValue'),
                     'fontFamily': L(FONT_SB),
-                    'fontSize': D(8),
+                    'fontSize': D(8.5),
                     'fontColor': col(MUTED),
                     'horizontalAlignment': L('left'),
-                    'textWrap': L(False),
+                    # Wrap so long names such as "Online electronics margin" are never clipped.
+                    'textWrap': L(True),
                 },
                 'selector': {'id': 'default'},
             },
@@ -250,7 +256,9 @@ def kpi_strip_v12(p, name, items):
                     'legendShow': L(False),
                     'paddingUniform': L(0),
                     'paddingIndividual': L(True),
-                    'topMargin': L(12),
+                    # Trimmed from 12 to make room for the now-wrapping label and larger
+                    # reference labels inside the same 136px tile.
+                    'topMargin': L(4),
                     'rightMargin': L(4),
                     'bottomMargin': L(4),
                     'leftMargin': L(4),
@@ -301,9 +309,11 @@ def kpi_strip_v12(p, name, items):
             {'properties': {'show': L(False)}, 'selector': {'id': did, 'metadata': md}},
             {'properties': {'show': L(False)}, 'selector': {'id': pid_ref, 'metadata': md}},
         ])
+        # Comparison text was the smallest type on the page: 8 -> 9 for the PY delta tag and
+        # 7 -> 8.5 for the PY baseline, with the baseline lifted off #8B909E onto #646B7D.
         o['referenceLabelValue'].extend([
             {
-                'properties': {'show': L(True), 'valueFontFamily': L(NUM), 'valueFontSize': D(8), 'valueBold': L(True)},
+                'properties': {'show': L(True), 'valueFontFamily': L(NUM), 'valueFontSize': D(9), 'valueBold': L(True)},
                 'selector': {'id': did, 'metadata': md},
             },
             {
@@ -311,7 +321,7 @@ def kpi_strip_v12(p, name, items):
                 'selector': {'data': [{'dataViewWildcard': {'matchingOption': 0}}], 'id': did, 'metadata': md},
             },
             {
-                'properties': {'show': L(True), 'valueFontFamily': L(NUM), 'valueFontSize': D(7), 'valueBold': L(False), 'valueFontColor': col(SUBTLE)},
+                'properties': {'show': L(True), 'valueFontFamily': L(NUM), 'valueFontSize': D(8.5), 'valueBold': L(False), 'valueFontColor': col(MUTED)},
                 'selector': {'id': pid_ref, 'metadata': md},
             },
         ])
@@ -468,18 +478,51 @@ def scorecard_matrix(p, name, card, rows, values, take_m, kicker, note, col_widt
           vco_=vco(header=True, pad=(0, 0, 0, 0), tooltip_page=TT_PAGE))
 
 
-def zc_chart(p, name, kind, card, roles, take_m, kicker, note, extra=None, sort=None, legend=None):
+def zc_chart(p, name, kind, card, roles, take_m, kicker, note, extra=None, sort=None, legend=None, vis_h=None):
+    """ZoomCharts card. The built-in toolbar stays on so every ZoomCharts visual offers the same
+    on-chart controls (drill up/down, reset, fit to screen) in every chapter."""
     leg_y = card_head(p, name, card, take_m, kicker, note)
     x, y, w, h = card
     if legend:
         card_legend(p, f'{name}_leg', card, legend, y_off=leg_y)
     top_y = y + (leg_y + 23 if legend else leg_y)
-    vis_h = h - ((leg_y + 31) if legend else (leg_y + 8))
+    if vis_h is None:
+        vis_h = h - ((leg_y + 31) if legend else (leg_y + 8))
     vt, _ = ZC[kind]
-    o = {'advanced': [{'properties': {'shouldApplyNewDefaults': L(True)}}], 'toolbar': props(show=L(False)), 'legend': props(show=L(False))}
+    o = {'advanced': [{'properties': {'shouldApplyNewDefaults': L(True)}}], 'toolbar': props(show=L(True)), 'legend': props(show=L(False))}
     if extra:
         o.update(extra)
     return p.add(name, vt, x + 12, top_y, w - 24, vis_h, q=query(roles, sort), objects=o, vco_=vco(header=True, pad=(0, 0, 0, 0)))
+
+
+def margin_band_strip(p, name, card, y_off, strip_h, cap_w=300):
+    """Companion margin-%-by-discount-band strip under a Discount Depth card.
+
+    The Discount Depth bars are contribution in euros, so the margin claim in the takeaway
+    ("margin turns negative at 20-29%") had no visual behind it. These columns plot contribution
+    margin % on the same discount bands and the same x order; the category axis IS the zero line,
+    so the crossing point is read directly. Coral once margin is below zero, Blue Slate above.
+    """
+    x, y, w, h = card
+    textcard(p, f'{name}_mcap', x + w - 18 - cap_w, y + y_off - 20, cap_w, 18, 'Title Margin Band',
+             size=8, color=MUTED, font=FONT, wrap=False, align='right')
+    o = {
+        'legend': props(show=L(False)),
+        'valueAxis': props(show=L(False), gridlineShow=L(False), showAxisTitle=L(False),
+                           start=M('Margin Band Start'), end=M('Margin Band End')),
+        'categoryAxis': props(show=L(True), fontSize=D(8), labelColor=col(MUTED), fontFamily=L(NUM),
+                              showAxisTitle=L(False), innerPadding=D(34), concatenateLabels=L(False)),
+        'labels': [{'properties': {'show': L(True), 'fontFamily': L(NUM), 'fontSize': D(8.5), 'bold': L(False),
+                                   'color': col(INK), 'labelOverflow': L(True), 'enableBackground': L(False)}}],
+        'dataPoint': [measure_fill('Colour Margin Band')],
+    }
+    return p.add(f'{name}_mbar', 'clusteredColumnChart', x + 12, y + y_off, w - 24, strip_h,
+                 q=query({'Category': ['FactSales.Discount Band'],
+                          'Y': [('#Margin AC', 'Contribution margin CY')],
+                          'Tooltips': [('#Contribution AC', 'Contribution CY'), ('#Net Sales AC', 'Net sales CY'),
+                                       ('#Discount AC', 'Weighted discount CY'), ('#Anchor Margin Band', 'row')]},
+                         sort=[('FactSales.Discount Band', 'Ascending')]),
+                 objects=o, vco_=vco(header=True, pad=(0, 0, 4, 4), tooltip_page=TT_PAGE))
 
 
 def refline_acpy(c_py=INK, c_ac=SLATE_400, pad_lr=False, bar_w_pct=46, marker_w_pct=84, pad_tb=False):
@@ -600,12 +643,25 @@ def overlap_cy_py_cols(c_py=PY_BAR, c_cy=SLATE, py_w=84, cy_w=52):
 # ---------------------------------------------------------------- Slide-over Drawer
 DR = DRAWER['panel']
 DX, DW = DR['x'] + 24, DR['w'] - 48
+QUICK_START = [
+    'Blue is this season. Grey is the same dates one season earlier. Coral means it lost money.',
+    'Choose a season and a channel on the dark bar at the left. "More filters" holds the rest; the number on the button is how many of them are on.',
+    'The line beside the page title always lists the filters that are on right now.',
+    'Click a bar, slice or dot to open what is inside it. Use the small toolbar on the chart to step back up or reset it.',
+    'Right-click a campaign or a product category and choose "Profile" to get a page about just that one.',
+    'Hover anything for a snapshot of its sales, contribution, margin and discount.',
+    'Pick the earliest season (2023/24) and the comparisons disappear: there is no season before it to compare with.',
+]
 NOTATION = ('How to read Slate-Coral IBCS',
             'Blue Slate (#4F5D75) = CY & favorable gains. Silver-Grey (#8B909E / #B5BECC) = PY (one season earlier). '
             'Coral Glow (#EF8354) = adverse bars, margin erosion & 15%+ return leaks; Burnt Coral (#BA4B1D) = small adverse text. '
             'KPI cards combine the CY headline metric, PY delta & baseline labels, and a built-in Oct–Jan CY trend sparkline.')
 LIMITS = [
-    ('Synthetic data.', ' Three October–January holiday windows (2023/24, 2024/25, 2025/26) across eight European city markets. 2023/24 has no PY.'),
+    ('Synthetic data.', ' Three October–January holiday windows (2023/24, 2024/25, 2025/26) across eight European city markets.'),
+    ('2023/24 has no prior season.', ' It is the first season in the data, so when you select it every KPI card reads "Prior season unavailable" '
+                                    'and the PY lines, PY bars and year-over-year deltas are dropped rather than shown as zero.'),
+    ('Four moves, four scenarios.', ' The upside figures on Chapter 3 are independent single-move scenarios. They share sales lines '
+                                   '(the 20%+ discount lines also contain the New Year, online-electronics and apparel lines), so adding them overstates the total.'),
     ('Descriptive, not causal.', ' There is no control group, randomisation or ad-exposure data, so nothing here proves a campaign caused extra sales, uplift or ROI.'),
     ('Contribution profit', ' = net sales − product cost − fulfilment − payment fees − return handling − allocated campaign spend. It excludes overhead, interest and tax.'),
     ('Unequal durations.', ' Black Friday and Cyber Monday run 3 days; Christmas 17 and New Year 15. Compare margins or per-day sales, not totals.'),
@@ -615,14 +671,14 @@ LIMITS = [
 GUIDES = {
     'ch1': [('KPI strip.', 'Top 5 native cards show CY hero metrics, PY delta/baseline labels, and built-in Oct–Jan CY trend sparklines.'),
             ('Profit bridge.', 'Left tall card reads top-down from PY contribution to CY: Blue Slate bars added margin, Coral Glow bars eroded it.'),
-            ('Month, discount & campaign drills.', 'Monthly Contribution plots the solid CY line against a dotted light grey PY line with Max (Blue Slate) and Min (Coral) callouts; Discount Depth (Combo) drills into campaigns and the expandable Campaign Scorecard matrix compares Days, Net Sales, Sales/Day, Discount %, Contribution CY, ΔPY, and color-coded Margin % across Campaign Type › Event (right-click › Drill through).')],
+            ('Month, discount & campaign drills.', 'Monthly Contribution plots the solid CY line against a dotted light grey PY line with Max (Blue Slate) and Min (Coral) callouts; Discount Depth pairs CY-over-PY contribution in euros with a companion margin-%-by-band strip underneath, where the category axis is the zero line, so you can see the band at which margin crosses it; the expandable Campaign Scorecard matrix compares Days, Net Sales, Sales/Day, Discount %, Contribution CY, ΔPY, and color-coded Margin % across Campaign Type › Event (right-click › Drill through).')],
     'ch2': [('Product hierarchy.', 'Top-left ZoomCharts Combo Bar drills Category › Subcategory › Product.'),
-            ('Segments & cities.', 'Top-mid ZoomCharts Donut drills Customer Segment › Channel; top-right Scatter plots city discount % vs contribution margin %.'),
+            ('Segments & cities.', 'Top-mid ZoomCharts Donut drills Customer Segment › Channel; top-right Scatter plots each city at its weighted discount % (x) against its contribution margin % (y). Every dot is the same size: size carries no meaning here. Berlin is Coral and Madrid is Jet Black to match the headline; hover a dot for the city name, net sales, weighted discount, contribution margin and return rate.'),
             ('Returns & channels.', 'Bottom-left heatmap flags 15%+ return cells in Coral; bottom-right Combo Bar drills Sales Channel › Category.')],
-    'ch3': [('Projected callout & upside bar.', 'Top-left dashed Slate-50 card shows combined indicative upside; below it, upside ranked by move and analytical guardrails.'),
-            ('Action rails (ACT-01 to ACT-04).', 'Each move pairs live DAX evidence, a deep-link back to Chapter 1 or 2, indicative €k upside, and a pilot test protocol.')],
+    'ch3': [('Four scenarios, not one total.', 'The dashed card shows a range: the largest single move, then the arithmetic sum of all four as an upper bound. The four moves overlap on the same sales lines, so the sum is not an achievable combined figure — read each as its own scenario. Below it, upside ranked by move and the analytical guardrails.'),
+            ('Action rails (ACT-01 to ACT-04).', 'Each move pairs live DAX evidence, indicative €k upside and a pilot test protocol with a link that names the visual it opens. ACT-02 to ACT-04 open their chapter with the recommended channel or category already selected; ACT-01 opens Chapter 1 unfiltered, because its evidence is the shape of margin across every discount band.')],
     'profile': [('Drill-through profile.', 'Filtered to the campaign or campaign type you right-clicked from Chapter 1 or Chapter 2.'),
-                ('P&L & daily/discount drills.', 'Left P&L card compares PY, CY, ΔPY and ΔPY%; right cards track daily net sales grouped by month & day-of-month and discount bands.')],
+                ('P&L & daily/discount drills.', 'Left P&L card compares PY, CY, ΔPY and ΔPY%; right cards track daily net sales grouped by month & day-of-month, and discount bands with the same margin-%-by-band companion strip as Chapter 1.')],
 }
 
 
@@ -668,10 +724,15 @@ def drawer(p, pid, guide_lines):
         y += 24 + 38 * rows + 18
 
     hdr('guide', 'How to read this page', 'Blue Slate = CY/favorable  ·  Silver = PY  ·  Coral = adverse')
-    paras = [[run(NOTATION[0], 10, INK, FONT_SB, True)], [run(NOTATION[1], 9, BODY)], [run(' ', 5)]]
+    # Plain-language rules first, scannable in a few seconds; the design-system notation and the
+    # per-chapter detail follow for anyone who wants it.
+    paras = [[run('Start here', 10.5, INK, FONT_SB, True)]]
+    for q in QUICK_START:
+        paras += [[run('·  ', 9.5, SLATE, FONT_SB, True), run(q, 9.5, BODY)]]
+    paras += [[run(' ', 6)], [run(NOTATION[0], 10, INK, FONT_SB, True)], [run(NOTATION[1], 9, BODY)], [run(' ', 5)]]
     for i, (t, d) in enumerate(guide_lines):
-        paras += [[run(f'{i + 1}  {t}', 10, INK, FONT_SB, True)], [run(d, 9, BODY)], [run(' ', 4)]]
-    g['guide'].append(textbox(p, f'{pid}_dw_g_txt', DX, 148, DW, 860, paras, hidden=True)['name'])
+        paras += [[run(f'{i + 1}  {t}', 10, INK, FONT_SB, True)], [run(d, 9.5, BODY)], [run(' ', 4)]]
+    g['guide'].append(textbox(p, f'{pid}_dw_g_txt', DX, 148, DW, 880, paras, hidden=True)['name'])
 
     hdr('limits', 'Data notes and limits', 'Read these before drawing conclusions')
     paras = []
@@ -761,7 +822,9 @@ zc_chart(p, f'{pid}_zc_band', 'combo', C['band'],
          'Title Discount Curve AC', 'DISCOUNT DEPTH', 'kEUR · click › campaigns',
          extra=overlap_cy_py_cols(PY_BAR, SLATE, py_w=84, cy_w=52),
          sort=[('FactSales.Discount Band', 'Ascending')],
-         legend=[('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')])
+         legend=[('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')],
+         vis_h=BAND_ZC_H)
+margin_band_strip(p, f'{pid}_band', C['band'], BAND_STRIP_Y, BAND_STRIP_H)
 
 scorecard_matrix(
     p, f'{pid}_scorecard', C['type'],
@@ -843,17 +906,20 @@ zc_chart(p, f'{pid}_zc_donut', 'donut', C['donut'],
                                 fontColor=col(MUTED), labelMode=L('name')),
                 'outsideLabels': props(fontFamily=L(NUM), fontSize=D(8.5), fontColor=col(INK), fontStyle=L('normal'))})
 
+# Berlin (lowest margin) and Madrid (largest market) are the two cities the takeaway names, so
+# they get the two strongest colours; the rail legend below prints every city name against its
+# colour, which is how a reader identifies a dot.
 city_cat_colors = json.dumps({
     'source': 'DimLocation.City',
     'props': {
-        'Amsterdam': {'color': SLATE},
         'Berlin': {'color': CORAL},
+        'Madrid': {'color': INK},
+        'Amsterdam': {'color': SLATE},
+        'Paris': {'color': SLATE_DARK},
         'Lisbon': {'color': SLATE_400},
-        'Madrid': {'color': SLATE_DARK},
-        'Paris': {'color': INK},
-        'Riga': {'color': SLATE_200},
         'Stockholm': {'color': MUTED},
-        'Warsaw': {'color': SUBTLE},
+        'Riga': {'color': SUBTLE},
+        'Warsaw': {'color': SLATE_200},
     }
 }, separators=(',', ':'))
 
@@ -861,12 +927,28 @@ zc_chart(p, f'{pid}_zc_scatter', 'scatter', C['scatter'],
          {'category': ['DimLocation.City'],
           'sourceNodes': [('#Discount AC', 'Weighted discount')],
           'targetNodes': [('#Margin AC', 'Contribution margin')],
-          'Tooltips': [('#Net Sales AC', 'Net sales CY'), ('#Contribution AC', 'Contribution CY'), ('#Return AC', 'Return rate CY')]},
-         'Title Map AC', 'MARKETS', 'x = discount %, y = margin %',
+          # Every number a reader needs about a dot, in the order the takeaway reads them.
+          'Tooltips': [('#Net Sales AC', 'Net sales CY'), ('#Discount AC', 'Weighted discount CY'),
+                       ('#Margin AC', 'Contribution margin CY'), ('#Contribution AC', 'Contribution CY'),
+                       ('#Return AC', 'Return rate CY')]},
+         'Title Map AC', 'MARKETS', 'x = discount % · y = margin % · all dots same size',
          extra={'colors1': props(propertyCache=L('{"source":"","props":{}}')),
                 'shapes1': props(propertyCache=L('{"source":"","props":{}}')),
-                'categoryColors1': props(propertyCache=L(city_cat_colors))},
-         legend=[('●', CORAL, 'Berlin (lowest margin)'), ('●', SLATE, 'Other 7 cities')])
+                'categoryColors1': props(propertyCache=L(city_cat_colors)),
+                # On-chart city labels and percent axes. Card names come from the ZoomCharts
+                # Scatter PRO formatting-pane docs (Outside Labels, Value Axis / Value Axis X /
+                # Value Axis Y); the JSON property spellings are not published, so verify these
+                # survive a Power BI Desktop save before relying on them.
+                'outsideLabels': props(show=L(True), fontFamily=L(FONT), fontSize=D(8.5), fontColor=col(INK),
+                                       fontStyle=L('normal')),
+                'valueAxis': props(configureAxesSeparately=L(True)),
+                'valueAxisX': props(show=L(True), fontFamily=L(NUM), fontSize=D(8), fontColor=col(MUTED),
+                                    valueFormat=L('percentage'), decimalPlaces=L(1), showTitle=L(True),
+                                    title=L('Weighted discount %')),
+                'valueAxisY': props(show=L(True), fontFamily=L(NUM), fontSize=D(8), fontColor=col(MUTED),
+                                    valueFormat=L('percentage'), decimalPlaces=L(1), showTitle=L(True),
+                                    title=L('Contribution margin %'))},
+         legend=[('●', CORAL, 'Berlin'), ('●', INK, 'Madrid'), ('●', SLATE, 'other 6 markets')])
 
 heatmap(p, f'{pid}_hm', C['heat'], 'DimProduct.Category', 'DimCampaign.Campaign Type', 'Return AC',
         'Heat Return Col', 'Heat Return Font', 'Title Returns AC', 'RETURNS  ·  CATEGORY × CAMPAIGN',
@@ -889,7 +971,10 @@ sidebar(p, pid, 'ch3')
 header(p, pid, 'CHAPTER 3 OF 3  ·  FOUR RECOMMENDED MOVES', 'What to do', 'Msg Ch4', nxt=CHAPTERS[0])
 
 cx_, cy_, cw_, ch_ = C['callout']
-textcard(p, f'{pid}_up_v', cx_ + 18, cy_ + 40, cw_ - 36, 54, 'Pot Total Text', size=26, color=SLATE, font=NUM, wrap=False, bold=True)
+# The four moves share sales lines, so the callout shows a range (largest single move to the
+# arithmetic sum) and states the overlap rather than presenting one combined figure.
+textcard(p, f'{pid}_up_v', cx_ + 18, cy_ + 34, cw_ - 36, 46, 'Pot Total Text', size=24, color=SLATE, font=NUM, wrap=False, bold=True)
+textcard(p, f'{pid}_up_note', cx_ + 20, cy_ + 82, cw_ - 40, 78, 'Pot Overlap Note', size=8.5, color=BODY, font=FONT, wrap=True)
 
 ux, uy, uw, uh = C['upside_bar']
 card_head(p, f'{pid}_up', C['upside_bar'], None, 'UPSIDE BY MOVE', 'kEUR · CY simulation')
@@ -897,18 +982,36 @@ table(p, f'{pid}_up', (ux, uy, uw, uh), 'Moves.Label', 190,
       [{'kind': 'var', 'hdr': '', 'w': 308, 'm': 'Pot by Move k', 'label': 'Upside', 'fill': SLATE, 'end': 'Axis Moves End'}],
       [('#Pot by Move k', 'Descending')], rows=4, anchor='Anchor Moves', tt=False, y_off=58, hdr_y_off=44)
 
+# Each evidence link names the visual it opens, and where a single category or channel is the
+# whole point of the move it opens that chapter with the selection already applied (via an
+# evidence bookmark, built further down). ACT-01 is deliberately unfiltered: its evidence is the
+# shape of margin across ALL discount bands, which a band filter would destroy.
 MOVES = [
-    ('ACT-01', 'Evidence Discount', 'Pot Discount Text', 'ch1'),
-    ('ACT-02', 'Evidence OE', 'Pot OE Text', 'ch2'),
-    ('ACT-03', 'Evidence Returns', 'Pot Returns Text', 'ch2'),
-    ('ACT-04', 'Evidence NY', 'Pot NY Text', 'ch1'),
+    ('ACT-01', 'Evidence Discount', 'Pot Discount Text', 'ch1',
+     'View discount-band analysis  →', None,
+     'Open Chapter 1 · Discount Depth, all bands'),
+    ('ACT-02', 'Evidence OE', 'Pot OE Text', 'ch2',
+     'View online electronics margin  →', {'FactSales.Sales Channel': ['Online'], 'DimProduct.Category': ['Electronics']},
+     'Open Chapter 2 filtered to Online · Electronics'),
+    ('ACT-03', 'Evidence Returns', 'Pot Returns Text', 'ch2',
+     'View apparel return rates  →', {'DimProduct.Category': ['Apparel']},
+     'Open Chapter 2 filtered to Apparel'),
+    ('ACT-04', 'Evidence NY', 'Pot NY Text', 'ch1',
+     'View New Year campaign margin  →', {'DimCampaign.Campaign Type': ['New Year']},
+     'Open Chapter 1 filtered to New Year'),
 ]
-for i, (code, ev, pot, src) in enumerate(MOVES):
+EVIDENCE = []
+for i, (code, ev, pot, src, lbl, picks, tip) in enumerate(MOVES):
     x, y, w, h = ACTION_ROWS[i]
     nm = f'{pid}_m{i}'
-    textcard(p, f'{nm}_ev', x + 102, y + 50, 610, 96, ev, size=9, color=BODY, font=FONT, wrap=True)
-    tbutton(p, f'{nm}_link', x + 92, y + h - 44, 300, 36, f'See evidence in Chapter {src[-1]}  →',
-            lpage(PID[src]), SLATE, INK, size=9, tip=f'Open Chapter {src[-1]}', align='left')
+    textcard(p, f'{nm}_ev', x + 102, y + 50, 610, 96, ev, size=9.5, color=BODY, font=FONT, wrap=True)
+    if picks:
+        bid = f'bm_ev_{code.lower().replace("-", "_")}'
+        EVIDENCE.append((bid, code, src, picks))
+        link = lbm(bid)
+    else:
+        link = lpage(PID[src])
+    tbutton(p, f'{nm}_link', x + 92, y + h - 44, 330, 36, lbl, link, SLATE, INK, size=9.5, tip=tip, align='left')
     textcard(p, f'{nm}_pot', x + 756, y + 40, 280, 38, pot, size=19, color=SLATE, font=NUM, wrap=False, bold=True)
 
 drawers['ch3'] = drawer(p, pid, GUIDES['ch3'])
@@ -971,7 +1074,9 @@ zc_chart(p, f'{pid}_zc_band', 'combo', C['band'],
          'Title Discount Curve AC', 'DISCOUNT DEPTH', 'kEUR · by discount band',
          extra=overlap_cy_py_cols(PY_BAR, SLATE, py_w=84, cy_w=52),
          sort=[('FactSales.Discount Band', 'Ascending')],
-         legend=[('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')])
+         legend=[('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')],
+         vis_h=P_BAND_ZC_H)
+margin_band_strip(p, f'{pid}_band', C['band'], P_BAND_STRIP_Y, P_BAND_STRIP_H, cap_w=380)
 
 drawers['profile'] = drawer(p, pid, GUIDES['profile'])
 
@@ -1028,7 +1133,11 @@ for k, g in drawers.items():
     bms.append(bm(f'bm_{px}_close', f'{k} · close panel', k, [], allv))
 
 
-def reset_bm(key):
+def filter_bm(key, bid, disp, picks=None):
+    """Full-page bookmark: every drawer visual closed, every slicer cleared except the fields in
+    picks, which are set to the listed values. With activeSection set to the target page, clicking
+    it navigates there and applies the selection in one step."""
+    picks = picks or {}
     pg = pages[key]; px = PID[key]; vc = {}
     for v in pg.visuals:
         vis = v['visual']; sv = {'visualType': vis['visualType'], 'objects': {}}
@@ -1037,20 +1146,33 @@ def reset_bm(key):
         e = {'singleVisual': sv}
         if vis['visualType'] == 'advancedSlicerVisual':
             fld = vis['query']['queryState']['Values']['projections'][0]['field']
-            flt = {'name': f"r{abs(hash(v['name'])) % 10**12}", 'type': 'Categorical', 'expression': fld, 'howCreated': 0}
-            byexpr = [flt]
-            for f in v.get('filterConfig', {}).get('filters', []):
-                byexpr = [{'name': f['name'], 'type': 'Categorical', 'filter': f['filter'], 'expression': f['field'], 'howCreated': 1}]
+            qr = vis['query']['queryState']['Values']['projections'][0]['queryRef']
+            nm = f"r{abs(hash(v['name'])) % 10**12}"
+            if qr in picks:
+                ent, prop = qr.split('.', 1)
+                byexpr = [{'name': nm, 'type': 'Categorical', 'filter': cat_in_filter(ent, prop, picks[qr]),
+                           'expression': fld, 'howCreated': 1}]
+            else:
+                byexpr = [{'name': nm, 'type': 'Categorical', 'expression': fld, 'howCreated': 0}]
+                for f in v.get('filterConfig', {}).get('filters', []):
+                    byexpr = [{'name': f['name'], 'type': 'Categorical', 'filter': f['filter'],
+                               'expression': f['field'], 'howCreated': 1}]
             e['filters'] = {'byExpr': byexpr}
         vc[v['name']] = e
     return {'$schema': 'https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json',
-            'displayName': f'{key} · reset all filters', 'name': f'bm_{px}_reset',
+            'displayName': disp, 'name': bid,
             'options': {'targetVisualNames': []},
             'explorationState': {'version': '1.3', 'activeSection': px, 'sections': {px: {'visualContainers': vc}}}}
 
 
 for k in drawers:
-    bms.append(reset_bm(k))
+    bms.append(filter_bm(k, f'bm_{PID[k]}_reset', f'{k} · reset all filters'))
+
+# Chapter 3 evidence deep-links (suggestion 7): open the chapter with the recommended
+# category/channel already selected.
+for bid, code, src, picks in EVIDENCE:
+    picked = ', '.join(sorted(v for vals in picks.values() for v in vals))
+    bms.append(filter_bm(src, bid, f'{code} evidence · {picked}', picks))
 bd = os.path.join(ROOT, 'definition', 'bookmarks'); os.makedirs(bd, exist_ok=True)
 for b_ in bms:
     json.dump(b_, open(os.path.join(bd, b_['name'] + '.bookmark.json'), 'w', encoding='utf-8'), indent=2)

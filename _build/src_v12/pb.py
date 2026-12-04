@@ -264,10 +264,13 @@ def lbm(b): return props(show=L(True), type=L('Bookmark'), bookmark=L(b))
 def lback(): return props(show=L(True), type=L('Back'))
 
 
-def tbutton(p, name, x, y, w, h, text, link, fc, hfc=None, size=10, font=FONT_SB, hidden=False, tip=None, align='center'):
+def tbutton(p, name, x, y, w, h, text, link, fc, hfc=None, size=10, font=FONT_SB, hidden=False, tip=None, align='center',
+            text_measure=None):
+    """text_measure binds the caption to a DAX measure so the button can carry a live count."""
     objs = {'icon': [{'properties': {'shapeType': L('blank')}, 'selector': {'id': 'default'}}, {'properties': {'show': L(False)}}],
             'text': [{'properties': {'show': L(True)}},
-                     {'properties': {'text': L(text), 'fontColor': col(fc), 'fontSize': D(size), 'fontFamily': L(font),
+                     {'properties': {'text': (M(text_measure) if text_measure else L(text)),
+                                     'fontColor': col(fc), 'fontSize': D(size), 'fontFamily': L(font),
                                      'horizontalAlignment': L(align), 'verticalAlignment': L('middle')}, 'selector': {'id': 'default'}},
                      {'properties': {'fontColor': col(hfc or fc)}, 'selector': {'id': 'hover'}}],
             'fill': [{'properties': {'show': L(False)}}],
@@ -309,6 +312,14 @@ def _slicer_base(p, name, x, y, w, h, field, group, cols, rows, size, hidden, fi
                                                                                       'Values': [[{'Literal': {'Value': "'" + x_ + "'"}}] for x_ in filt]}}}]},
                                           'howCreated': 'User'}]}
     return v
+
+
+def cat_in_filter(entity, prop, values):
+    """Categorical IN filter payload, same shape the slicer filterConfig uses."""
+    return {'Version': 2, 'From': [{'Name': 'd', 'Entity': entity, 'Type': 0}],
+            'Where': [{'Condition': {'In': {
+                'Expressions': [{'Column': {'Expression': {'SourceRef': {'Source': 'd'}}, 'Property': prop}}],
+                'Values': [[{'Literal': {'Value': "'" + v.replace("'", "''") + "'"}}] for v in values]}}}]}
 
 
 def sidebar_chips(p, name, x, y, w, h, field, group, cols, rows=1, size=9, hidden=False, filt=None):

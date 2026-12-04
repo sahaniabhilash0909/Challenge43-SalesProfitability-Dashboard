@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_campaign_profile_dw_g_txt",
   "position": {
     "x": 1432,
     "y": 148,
-    "z": 4200,
-    "height": 860,
+    "z": 4400,
+    "height": 880,
     "width": 424,
-    "tabOrder": 4200
+    "tabOrder": 4400
   },
   "visual": {
     "visualType": "textbox",
@@ -16,6 +16,187 @@
         {
           "properties": {
             "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Start here",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "10.5pt",
+                      "color": "#2D3142",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Blue is this season. Grey is the same dates one season earlier. Coral means it lost money.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Choose a season and a channel on the dark bar at the left. \"More filters\" holds the rest; the number on the button is how many of them are on.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The line beside the page title always lists the filters that are on right now.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Click a bar, slice or dot to open what is inside it. Use the small toolbar on the chart to step back up or reset it.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Right-click a campaign or a product category and choose \"Profile\" to get a page about just that one.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Hover anything for a snapshot of its sales, contribution, margin and discount.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u00b7  ",
+                    "textStyle": {
+                      "fontFamily": "'Segoe UI Semibold'",
+                      "fontSize": "9.5pt",
+                      "color": "#4F5D75",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Pick the earliest season (2023/24) and the comparisons disappear: there is no season before it to compare with.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#454A5E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
+                      "color": "#2D3142"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
               {
                 "textRuns": [
                   {
@@ -33,7 +214,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Blue Slate (#4F5D75) = CY & favorable gains. Silver-Grey (#8B909E / #B5BECC) = PY (one season earlier). Coral Glow (#EF8354) = adverse bars, margin erosion & 15%+ return leaks; Burnt Coral (#BA4B1D) = small adverse text. KPI cards combine the CY headline metric, PY delta & baseline labels, and a built-in Oct–Jan CY trend sparkline.",
+                    "value": "Blue Slate (#4F5D75) = CY & favorable gains. Silver-Grey (#8B909E / #B5BECC) = PY (one season earlier). Coral Glow (#EF8354) = adverse bars, margin erosion & 15%+ return leaks; Burnt Coral (#BA4B1D) = small adverse text. KPI cards combine the CY headline metric, PY delta & baseline labels, and a built-in Oct\u2013Jan CY trend sparkline.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
@@ -76,7 +257,7 @@
                     "value": "Filtered to the campaign or campaign type you right-clicked from Chapter 1 or Chapter 2.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "9.5pt",
                       "color": "#454A5E"
                     }
                   }
@@ -113,10 +294,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Left P&L card compares PY, CY, ΔPY and ΔPY%; right cards track daily net sales grouped by month & day-of-month and discount bands.",
+                    "value": "Left P&L card compares PY, CY, \u0394PY and \u0394PY%; right cards track daily net sales grouped by month & day-of-month, and discount bands with the same margin-%-by-band companion strip as Chapter 1.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "9.5pt",
                       "color": "#454A5E"
                     }
                   }
@@ -280,7 +461,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

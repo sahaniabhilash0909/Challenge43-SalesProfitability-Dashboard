@@ -60,6 +60,15 @@
     },
     {
       "name": "bm_p4_campaign_profile_reset"
+    },
+    {
+      "name": "bm_ev_act_02"
+    },
+    {
+      "name": "bm_ev_act_03"
+    },
+    {
+      "name": "bm_ev_act_04"
     }
   ]
 }

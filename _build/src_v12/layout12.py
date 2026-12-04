@@ -57,6 +57,21 @@ CARDS = {
     },
 }
 
+# Discount Depth cards are split: ZoomCharts contribution combo on top, a margin-%-by-band
+# companion strip below it, with a hairline between. Offsets are from the card's own top edge;
+# a card_head with a takeaway on a <850px card returns leg_y = 69, +23 for the baked legend.
+BAND_ZC_H = 124                    # ch1 (512x344): ZoomCharts combo 402..526
+BAND_DIV_Y = 226                   # hairline at card y+226
+BAND_SUB_Y = 232                   # baked MARGIN % BY BAND sub-kicker
+BAND_STRIP_Y = 252                 # companion columns 562..644
+BAND_STRIP_H = 82
+
+P_BAND_ZC_H = 180                  # profile (800x422): ZoomCharts combo 686..866
+P_BAND_DIV_Y = 282
+P_BAND_SUB_Y = 288
+P_BAND_STRIP_Y = 308               # companion columns 902..1006
+P_BAND_STRIP_H = 104
+
 ACTION_ROWS = [(820, 158 + i * 218, 1056, 202) for i in range(4)]
 
 FOOT_Y = 1030

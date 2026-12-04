@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_leaks_zc_scatter",
   "position": {
     "x": 1360,
@@ -94,6 +94,36 @@
                       "Entity": "_Measures"
                     }
                   },
+                  "Property": "Discount AC"
+                }
+              },
+              "queryRef": "_Measures.Discount AC",
+              "nativeQueryRef": "Discount AC",
+              "displayName": "Weighted discount CY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Margin AC"
+                }
+              },
+              "queryRef": "_Measures.Margin AC",
+              "nativeQueryRef": "Margin AC",
+              "displayName": "Contribution margin CY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
                   "Property": "Contribution AC"
                 }
               },
@@ -136,7 +166,15 @@
       ],
       "toolbar": [
         {
-          "properties": {}
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ],
       "legend": [
@@ -184,40 +222,197 @@
             "propertyCache": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"source\":\"DimLocation.City\",\"props\":{\"Amsterdam\":{\"color\":\"#4F5D75\"},\"Berlin\":{\"color\":\"#8B909E\"},\"Lisbon\":{\"color\":\"#7B89A0\"},\"Madrid\":{\"color\":\"#B5BECC\"},\"Paris\":{\"color\":\"#2D3142\"},\"Riga\":{\"color\":\"#BFC0C0\"},\"Stockholm\":{\"color\":\"#3B465A\"},\"Warsaw\":{\"color\":\"#CFD5DF\"}}}'"
+                  "Value": "'{\"source\":\"DimLocation.City\",\"props\":{\"Berlin\":{\"color\":\"#EF8354\"},\"Madrid\":{\"color\":\"#2D3142\"},\"Amsterdam\":{\"color\":\"#4F5D75\"},\"Paris\":{\"color\":\"#3B465A\"},\"Lisbon\":{\"color\":\"#7B89A0\"},\"Stockholm\":{\"color\":\"#646B7D\"},\"Riga\":{\"color\":\"#8B909E\"},\"Warsaw\":{\"color\":\"#B5BECC\"}}}'"
                 }
               }
             }
           }
         }
       ],
-      "license": [
+      "outsideLabels": [
         {
           "properties": {
-            "lastVersionUsed": {
-              "expr": {
-                "Literal": {
-                  "Value": "'v1.8.312.0'"
-                }
-              }
-            },
-            "lastVersionUpdated": {
-              "expr": {
-                "Literal": {
-                  "Value": "1796358600000D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "trialLicense": [
-        {
-          "properties": {
-            "validLicenseProvided": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2D3142'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'normal'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "configureAxesSeparately": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxisX": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Consolas'''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#646B7D'"
+                    }
+                  }
+                }
+              }
+            },
+            "valueFormat": {
+              "expr": {
+                "Literal": {
+                  "Value": "'percentage'"
+                }
+              }
+            },
+            "decimalPlaces": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "title": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weighted discount %'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxisY": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Consolas'''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#646B7D'"
+                    }
+                  }
+                }
+              }
+            },
+            "valueFormat": {
+              "expr": {
+                "Literal": {
+                  "Value": "'percentage'"
+                }
+              }
+            },
+            "decimalPlaces": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "title": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Contribution margin %'"
                 }
               }
             }

@@ -1124,11 +1124,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: b6683759-f8b8-42f6-b519-85436ce55949
 
-	measure 'KPI Contribution PY' = VAR p = [Contribution PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
+	measure 'KPI Contribution PY' = VAR p = [Contribution PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 21000816-bff7-4223-a86d-abab73f1aca6
 
-	measure 'KPI Contribution Δ' = VAR d = [Contribution ΔPY] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & "   " & FORMAT ( [Contribution ΔPY%], "+0.0%;−0.0%" ) )
+	measure 'KPI Contribution Δ' = VAR d = [Contribution ΔPY] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & "   " & FORMAT ( [Contribution ΔPY%], "+0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 8b4606a6-451e-4008-a898-7c6a5156e21b
 
@@ -1140,11 +1140,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: e1d3490d-2628-4158-81e0-5673a51727e2
 
-	measure 'KPI Net Sales PY' = VAR p = [Net Sales PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
+	measure 'KPI Net Sales PY' = VAR p = [Net Sales PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: e8129f89-c406-4641-9be0-e7b595cab240
 
-	measure 'KPI Net Sales Δ' = VAR d = [Net Sales ΔPY] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & "   " & FORMAT ( [Net Sales ΔPY%], "+0.0%;−0.0%" ) )
+	measure 'KPI Net Sales Δ' = VAR d = [Net Sales ΔPY] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & "   " & FORMAT ( [Net Sales ΔPY%], "+0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 9a56c4ba-c3df-4d66-921c-4c49c785623e
 
@@ -1156,11 +1156,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: a66e8894-2493-4f32-866b-b91f57a3ce96
 
-	measure 'KPI Margin PY' = VAR p = [Margin PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Margin PY' = VAR p = [Margin PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 56be5790-eec3-4234-83ab-4448b0735c61
 
-	measure 'KPI Margin Δ' = VAR d = [Margin ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Margin Δ' = VAR d = [Margin ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 56606f2c-e45f-487f-8024-1952575175c1
 
@@ -1172,11 +1172,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: a245814f-2e9b-4823-94cb-53e73a19a144
 
-	measure 'KPI Discount PY' = VAR p = [Discount PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Discount PY' = VAR p = [Discount PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: c318e888-5973-4a30-8ffb-fc16f93f0d41
 
-	measure 'KPI Discount Δ' = VAR d = [Discount ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Discount Δ' = VAR d = [Discount ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: deade42f-3c13-4e09-a6a0-63cb61dbeb35
 
@@ -1188,11 +1188,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: c68d87fa-113f-4bfb-9e8f-70066f55d9fe
 
-	measure 'KPI Return PY' = VAR p = [Return PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Return PY' = VAR p = [Return PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 0a1ffc52-40fc-41f5-aedf-2edd93ba4cc9
 
-	measure 'KPI Return Δ' = VAR d = [Return ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Return Δ' = VAR d = [Return ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 69b3246d-5d41-433c-addf-90d4cbc3c5f5
 
@@ -1204,11 +1204,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: b7e956e8-5289-46be-903c-c6d0ddafac90
 
-	measure 'KPI Camp Margin PY' = VAR p = [Camp Margin PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Camp Margin PY' = VAR p = [Camp Margin PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: a4261d19-18c0-49c2-8764-621e81de0029
 
-	measure 'KPI Camp Margin Δ' = VAR d = [Camp Margin ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Camp Margin Δ' = VAR d = [Camp Margin ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 86d39235-953a-44b3-be9b-3df51ed3e899
 
@@ -1220,11 +1220,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: 5a0dac7f-3346-4e62-ae53-fe26d6c86491
 
-	measure 'KPI Camp Daily PY' = VAR p = [Camp Daily PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
+	measure 'KPI Camp Daily PY' = VAR p = [Camp Daily PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 4b773e3e-12d7-4e1f-b176-e6bb9fe419da
 
-	measure 'KPI Camp Daily Δ' = VAR d = [Camp Daily ΔPY] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & "   " & FORMAT ( [Camp Daily ΔPY%], "+0.0%;−0.0%" ) )
+	measure 'KPI Camp Daily Δ' = VAR d = [Camp Daily ΔPY] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & "   " & FORMAT ( [Camp Daily ΔPY%], "+0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 9039b600-1934-46cb-9c4b-0ce9e9b8f230
 
@@ -1236,11 +1236,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: c5930cf9-980c-43c6-93d1-12cd6528fc12
 
-	measure 'KPI Camp Discount PY' = VAR p = [Camp Discount PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Camp Discount PY' = VAR p = [Camp Discount PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: f418331b-047e-422d-94c8-6634bdabc2de
 
-	measure 'KPI Camp Discount Δ' = VAR d = [Camp Discount ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Camp Discount Δ' = VAR d = [Camp Discount ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 0eda573a-3d99-47c3-b367-0e09525a9333
 
@@ -1252,11 +1252,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: 435595ea-8e78-4fdd-9570-9c24a1b8f86e
 
-	measure 'KPI Camp Return PY' = VAR p = [Camp Return PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Camp Return PY' = VAR p = [Camp Return PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 5e5f6c13-1061-4b7a-9644-a52efdd5beb9
 
-	measure 'KPI Camp Return Δ' = VAR d = [Camp Return ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Camp Return Δ' = VAR d = [Camp Return ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 1e567753-0893-461c-b465-65e6bb0fc70b
 
@@ -1268,11 +1268,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: 76f6b57c-41b3-4d73-8172-2f44d7dbc5fd
 
-	measure 'KPI Spend Ratio PY' = VAR p = [Spend Ratio PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Spend Ratio PY' = VAR p = [Spend Ratio PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 91586297-b168-490f-bc5b-4a0923651278
 
-	measure 'KPI Spend Ratio Δ' = VAR d = [Spend Ratio ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Spend Ratio Δ' = VAR d = [Spend Ratio ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: c280e429-b7d0-439d-b3c2-3765bb2dd320
 
@@ -1284,11 +1284,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: 2aded2fe-2026-4f49-b358-f148973ee164
 
-	measure 'KPI Loss Share PY' = VAR p = [Loss Share PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Loss Share PY' = VAR p = [Loss Share PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: da50d714-2019-4781-8b1f-a82ccbbaa45c
 
-	measure 'KPI Loss Share Δ' = VAR d = [Loss Share ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Loss Share Δ' = VAR d = [Loss Share ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 7d73982a-321c-4eb2-9f5e-5514a5fe55c9
 
@@ -1300,11 +1300,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: 1013dbe0-c2c6-488c-a580-f1956cf5d20a
 
-	measure 'KPI AOV PY' = VAR p = [AOV PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "\€#,0" ) )
+	measure 'KPI AOV PY' = VAR p = [AOV PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "\€#,0" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 4ce00e8d-f8cf-4592-bdd4-db1686a4d29c
 
-	measure 'KPI AOV Δ' = VAR d = [AOV ΔPY] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+\€#,0;−\€#,0" ) & "   " & FORMAT ( [AOV ΔPY%], "+0.0%;−0.0%" ) )
+	measure 'KPI AOV Δ' = VAR d = [AOV ΔPY] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+\€#,0;−\€#,0" ) & "   " & FORMAT ( [AOV ΔPY%], "+0.0%;−0.0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: af1e7b46-3c80-4d37-8bec-d207391715e7
 
@@ -1316,11 +1316,11 @@ table _Measures
 		displayFolder: 14 IBCS text
 		lineageTag: 1f7404d0-db79-4230-ac84-ec3e691c9008
 
-	measure 'KPI Online PY' = VAR p = [Online PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0%" ) )
+	measure 'KPI Online PY' = VAR p = [Online PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0%" ) )
 		displayFolder: 14 IBCS text
 		lineageTag: 4e92eb80-d1c0-450a-9ad9-c7a9e33e649b
 
-	measure 'KPI Online Δ' = VAR d = [Online ΔPY pp] RETURN IF ( ISBLANK ( d ), "no PY to compare", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Online Δ' = VAR d = [Online ΔPY pp] RETURN IF ( ISBLANK ( d ), "Prior season unavailable", "ΔPY " & FORMAT ( d, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 14 IBCS text
 		lineageTag: 34de6c5a-eee6-4b7f-a66f-5fb99d729eb9
 
@@ -1712,17 +1712,28 @@ table _Measures
 		displayFolder: 15 Redesign
 		lineageTag: 3395ed5e-71a5-44d3-ab69-ffef43d4cfea
 
+	/// Active-filter summary shown beside the page title. Leads with the count so a selection made in the More filters drawer stays visible after the drawer closes.
 	measure 'Filters Line' =
-			VAR f = { ( "Channel", IF ( ISFILTERED ( FactSales[Sales Channel] ), CONCATENATEX ( VALUES ( FactSales[Sales Channel] ), FactSales[Sales Channel], ", " ) ) ),
-			    ( "Segment", IF ( ISFILTERED ( FactSales[Customer Segment] ), CONCATENATEX ( VALUES ( FactSales[Customer Segment] ), FactSales[Customer Segment], ", " ) ) ),
-			    ( "Market", IF ( ISFILTERED ( DimLocation[City] ), CONCATENATEX ( VALUES ( DimLocation[City] ), DimLocation[City], ", " ) ) ),
-			    ( "Category", IF ( ISFILTERED ( DimProduct[Category] ), CONCATENATEX ( VALUES ( DimProduct[Category] ), DimProduct[Category], ", " ) ) ),
-			    ( "Campaign", IF ( ISFILTERED ( DimCampaign[Campaign Type] ), CONCATENATEX ( VALUES ( DimCampaign[Campaign Type] ), DimCampaign[Campaign Type], ", " ) ) ),
-			    ( "Discount", IF ( ISFILTERED ( FactSales[Discount Band] ), CONCATENATEX ( VALUES ( FactSales[Discount Band] ), FactSales[Discount Band], ", " ) ) ) }
-			VAR txt = CONCATENATEX ( FILTER ( f, NOT ISBLANK ( [Value2] ) ), [Value1] & ": " & [Value2], "  ·  " )
-			RETURN "Filters  ·  " & IF ( ISBLANK ( txt ) || txt = "", "none (all channels, segments, markets, categories)", txt )
+			VAR f =
+			    {
+			        ( "Channel", IF ( ISFILTERED ( FactSales[Sales Channel] ), CONCATENATEX ( VALUES ( FactSales[Sales Channel] ), FactSales[Sales Channel], ", " ) ) ),
+			        ( "Segment", IF ( ISFILTERED ( FactSales[Customer Segment] ), CONCATENATEX ( VALUES ( FactSales[Customer Segment] ), FactSales[Customer Segment], ", " ) ) ),
+			        ( "Market", IF ( ISFILTERED ( DimLocation[City] ), CONCATENATEX ( VALUES ( DimLocation[City] ), DimLocation[City], ", " ) ) ),
+			        ( "Category", IF ( ISFILTERED ( DimProduct[Category] ), CONCATENATEX ( VALUES ( DimProduct[Category] ), DimProduct[Category], ", " ) ) ),
+			        ( "Campaign", IF ( ISFILTERED ( DimCampaign[Campaign Type] ), CONCATENATEX ( VALUES ( DimCampaign[Campaign Type] ), DimCampaign[Campaign Type], ", " ) ) ),
+			        ( "Discount", IF ( ISFILTERED ( FactSales[Discount Band] ), CONCATENATEX ( VALUES ( FactSales[Discount Band] ), FactSales[Discount Band], ", " ) ) )
+			    }
+			VAR hits = FILTER ( f, NOT ISBLANK ( [Value2] ) )
+			VAR n = COALESCE ( COUNTROWS ( hits ), 0 )
+			VAR txt = CONCATENATEX ( hits, [Value1] & ": " & [Value2], "   ·   " )
+			RETURN
+			    IF (
+			        n = 0,
+			        "NO FILTERS APPLIED  ·  all channels, segments, markets, categories & campaign types",
+			        n & IF ( n = 1, " FILTER ACTIVE  ·  ", " FILTERS ACTIVE  ·  " ) & txt
+			    )
 		displayFolder: 15 Redesign
-		lineageTag: b313fbba-0970-4fc2-b104-67ff33fa3e09
+		lineageTag: a09c671f-144b-4bc5-a287-989dc212a50a
 
 	measure 'Msg Overview' = [Title Variance Bridge]
 		displayFolder: 15 Redesign
@@ -1952,11 +1963,11 @@ table _Measures
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: bf63f57e-71c6-4751-a35d-2bfddc4605ae
 
-	measure 'KPI Gross PY' = VAR p = [Gross Sales PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
+	measure 'KPI Gross PY' = VAR p = [Gross Sales PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: c33c47e0-2268-4257-8f97-6637722d3176
 
-	measure 'KPI Gross Δ' = VAR a = [Gross Sales AC] VAR p = [Gross Sales PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "no PY to compare", "ΔPY " & FORMAT ( ( a - p ) / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & IF ( p <> 0, "   " & FORMAT ( DIVIDE ( a - p, ABS ( p ) ), "+0.0%;−0.0%" ) ) )
+	measure 'KPI Gross Δ' = VAR a = [Gross Sales AC] VAR p = [Gross Sales PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "Prior season unavailable", "ΔPY " & FORMAT ( ( a - p ) / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & IF ( p <> 0, "   " & FORMAT ( DIVIDE ( a - p, ABS ( p ) ), "+0.0%;−0.0%" ) ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 760532d8-ae1e-47aa-acce-0a3789683934
 
@@ -1968,11 +1979,11 @@ table _Measures
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: d5afb85e-6df3-48e9-8529-84689210c24c
 
-	measure 'KPI Deep PY' = VAR p = [Deep Share PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Deep PY' = VAR p = [Deep Share PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 819e97df-a74d-4ee3-b28d-b32a9f2e258e
 
-	measure 'KPI Deep Δ' = VAR a = [Deep Share AC] VAR p = [Deep Share PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "no PY to compare", "ΔPY " & FORMAT ( ( a - p ) * 100, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Deep Δ' = VAR a = [Deep Share AC] VAR p = [Deep Share PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "Prior season unavailable", "ΔPY " & FORMAT ( ( a - p ) * 100, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 41cfae63-98a0-47d7-af4f-38ee079f5e1d
 
@@ -1984,11 +1995,11 @@ table _Measures
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: b3f722a3-df5c-4d87-b13a-5230b64e2e76
 
-	measure 'KPI Deep Contribution PY' = VAR p = [Deep Contribution PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
+	measure 'KPI Deep Contribution PY' = VAR p = [Deep Contribution PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p / 1000, "\€#,0.0\k;−\€#,0.0\k" ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: e64b95e1-92c4-4285-ba07-b79aeff5b2d6
 
-	measure 'KPI Deep Contribution Δ' = VAR a = [Deep Contribution AC] VAR p = [Deep Contribution PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "no PY to compare", "ΔPY " & FORMAT ( ( a - p ) / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & IF ( p <> 0, "   " & FORMAT ( DIVIDE ( a - p, ABS ( p ) ), "+0.0%;−0.0%" ) ) )
+	measure 'KPI Deep Contribution Δ' = VAR a = [Deep Contribution AC] VAR p = [Deep Contribution PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "Prior season unavailable", "ΔPY " & FORMAT ( ( a - p ) / 1000, "+\€#,0.0\k;−\€#,0.0\k" ) & IF ( p <> 0, "   " & FORMAT ( DIVIDE ( a - p, ABS ( p ) ), "+0.0%;−0.0%" ) ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 0958ebf4-28ad-4e2a-82aa-90892c2f4742
 
@@ -2000,11 +2011,11 @@ table _Measures
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 3e3ca6dc-81a0-41b8-bb86-9323f14f247b
 
-	measure 'KPI OE Margin PY' = VAR p = [OE Margin PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI OE Margin PY' = VAR p = [OE Margin PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: a5ca7097-118c-412e-a14c-9d095dd1e2fa
 
-	measure 'KPI OE Margin Δ' = VAR a = [OE Margin AC] VAR p = [OE Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "no PY to compare", "ΔPY " & FORMAT ( ( a - p ) * 100, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI OE Margin Δ' = VAR a = [OE Margin AC] VAR p = [OE Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "Prior season unavailable", "ΔPY " & FORMAT ( ( a - p ) * 100, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 23e83f9a-e2a6-4dbf-8d28-0f063d182866
 
@@ -2016,11 +2027,11 @@ table _Measures
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 09632d30-3b01-4a7a-9e71-1538c9b1170a
 
-	measure 'KPI Apparel Return PY' = VAR p = [Apparel Return Rate PY] RETURN IF ( ISBLANK ( p ), "PY –", "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
+	measure 'KPI Apparel Return PY' = VAR p = [Apparel Return Rate PY] RETURN IF ( ISBLANK ( p ), BLANK (), "PY " & FORMAT ( p, "0.0%;−0.0%" ) )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 1035d7ec-02c8-43d7-8741-75936889561f
 
-	measure 'KPI Apparel Return Δ' = VAR a = [Apparel Return Rate AC] VAR p = [Apparel Return Rate PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "no PY to compare", "ΔPY " & FORMAT ( ( a - p ) * 100, "+0.0;−0.0;0.0" ) & " pp" )
+	measure 'KPI Apparel Return Δ' = VAR a = [Apparel Return Rate AC] VAR p = [Apparel Return Rate PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ), "Prior season unavailable", "ΔPY " & FORMAT ( ( a - p ) * 100, "+0.0;−0.0;0.0" ) & " pp" )
 		displayFolder: 15 Redesign\Story\KPI
 		lineageTag: 69fcc5d8-e6d7-4db5-841c-0bf9d49e969d
 
@@ -2252,9 +2263,24 @@ table _Measures
 		displayFolder: 15 Redesign\Story\Messages
 		lineageTag: 91660da7-cd4c-4ffc-84f4-a282451d914e
 
-	measure 'Msg Ch4' = VAR t = [Pot Total k] RETURN IF ( ISBLANK ( t ) || t = 0, "No quantified upside in this selection", "Four moves are worth up to " & FORMAT ( t, "\€#,0.0\k" ) & " of contribution a season (" & FORMAT ( DIVIDE ( t * 1000, [Contribution AC] ), "+0%" ) & " on CY) if volumes hold" )
+	/// Chapter 3 takeaway. Avoids presenting the sum of the four moves as a combined upside.
+	measure 'Msg Ch4' =
+			VAR lo = [Pot Max k]
+			VAR hi = [Pot Total k]
+			VAR n = [Pot Move Count]
+			VAR c = [Contribution AC]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( lo ) || n = 0, "No quantified upside in this selection",
+			        n = 1, "One quantifiable move, worth up to " & FORMAT ( lo, "\€#,0.0\k" ) & " of contribution a season ("
+			            & FORMAT ( DIVIDE ( lo * 1000, c ), "+0%" ) & " on CY) if volumes hold",
+			        "Four single-move scenarios: the largest is worth up to " & FORMAT ( lo, "\€#,0.0\k" ) & " of contribution a season ("
+			            & FORMAT ( DIVIDE ( lo * 1000, c ), "+0%" ) & " on CY); " & FORMAT ( hi, "\€#,0.0\k" )
+			            & " is their arithmetic sum, an upper bound only — they share sales lines"
+			    )
 		displayFolder: 15 Redesign\Story\Messages
-		lineageTag: bc25cda1-82e5-4c91-a7cf-33a2f9bd4bc1
+		lineageTag: c0f1e338-bfae-4c3e-84a0-1e4da9b90c5f
 
 	measure 'Title Bridge Var' = VAR t = ADDCOLUMNS ( FILTER ( ALL ( 'Bridge Lines' ), 'Bridge Lines'[Kind] = "Delta" ), "@i", [Bridge Impact k] ) VAR up = TOPN ( 1, t, [@i], DESC ) VAR dn = TOPN ( 1, t, [@i], ASC ) RETURN IF ( ISBLANK ( [Contribution PY] ), "No previous season to bridge from", "Biggest lift: " & LOWER ( MAXX ( up, 'Bridge Lines'[Label] ) ) & " (" & FORMAT ( MAXX ( up, [@i] ), "+\€#,0.0\k;−\€#,0.0\k" ) & ")" & IF ( MAXX ( dn, [@i] ) < 0, "; biggest drag: " & LOWER ( MAXX ( dn, 'Bridge Lines'[Label] ) ) & " (" & FORMAT ( MAXX ( dn, [@i] ), "+\€#,0.0\k;−\€#,0.0\k" ) & ")", "" ) )
 		displayFolder: 15 Redesign\Story\Messages
@@ -2350,9 +2376,20 @@ table _Measures
 		displayFolder: 15 Redesign\Story\KPI V6
 		lineageTag: 84aed3d1-874b-4441-9635-6d932b35cdf5
 
-	measure 'Pot Total Text' = VAR v = [Pot Total k] RETURN IF ( ISBLANK ( v ) || v = 0, "n/a", "up to " & FORMAT ( v, "+\€#,0.0\k" ) )
+	/// Range for the four single-move scenarios: largest single move to the arithmetic sum. Not one combined figure, because the four moves overlap on the same sales lines.
+	measure 'Pot Total Text' =
+			VAR lo = [Pot Max k]
+			VAR hi = [Pot Total k]
+			VAR n = [Pot Move Count]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( lo ) || n = 0, "n/a",
+			        n = 1, FORMAT ( lo, "+\€#,0.0\k" ),
+			        FORMAT ( lo, "+\€#,0.0\k" ) & " – " & FORMAT ( hi, "+\€#,0.0\k" )
+			    )
 		displayFolder: 15 Redesign\Story\KPI V6
-		lineageTag: 80a02748-2162-4c7d-b6c3-9ac8c0598962
+		lineageTag: 2e02028d-79a2-4b01-876f-aeb7b119f60c
 
 	measure 'KPI Bar Margin' = VAR a = [Margin AC] VAR p = [Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || a = p, "#7B89A0", IF ( a > p, "#4F5D75", "#EF8354" ) )
 		displayFolder: 15 Redesign\Story\KPI V6
@@ -2410,63 +2447,63 @@ table _Measures
 		displayFolder: 15 Redesign\Story\V7
 		lineageTag: a2a78c50-ddd0-40ba-864c-5f6b67629612
 
-	measure 'KPI Contribution Tag' = VAR a = [Contribution AC] VAR p = [Contribution PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
+	measure 'KPI Contribution Tag' = VAR a = [Contribution AC] VAR p = [Contribution PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 5ecb9ebd-da30-45fc-8b60-148620e7e621
 
-	measure 'KPI Margin Tag' = VAR a = [Margin AC] VAR p = [Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Margin Tag' = VAR a = [Margin AC] VAR p = [Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: a62528c9-3358-4087-876b-12ec346fc889
 
-	measure 'KPI Net Sales Tag' = VAR a = [Net Sales AC] VAR p = [Net Sales PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
+	measure 'KPI Net Sales Tag' = VAR a = [Net Sales AC] VAR p = [Net Sales PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 18f166f1-a887-4f63-bbfc-012b9a1b403d
 
-	measure 'KPI Gross Tag' = VAR a = [Gross Sales AC] VAR p = [Gross Sales PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
+	measure 'KPI Gross Tag' = VAR a = [Gross Sales AC] VAR p = [Gross Sales PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 7c8e83f3-fd37-46cb-9625-a3bde126c0bd
 
-	measure 'KPI Discount Tag' = VAR a = [Discount AC] VAR p = [Discount PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Discount Tag' = VAR a = [Discount AC] VAR p = [Discount PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: d1aa3a4b-7469-4d70-9fda-bf2a85fdb563
 
-	measure 'KPI Deep Tag' = VAR a = [Deep Share AC] VAR p = [Deep Share PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Deep Tag' = VAR a = [Deep Share AC] VAR p = [Deep Share PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 77994829-c78e-42c3-8313-4a10e5a67ac7
 
-	measure 'KPI Deep Contribution Tag' = VAR a = [Deep Contribution AC] VAR p = [Deep Contribution PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
+	measure 'KPI Deep Contribution Tag' = VAR a = [Deep Contribution AC] VAR p = [Deep Contribution PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 1969696c-8e1d-47eb-94db-e672e70c4bb1
 
-	measure 'KPI Camp Margin Tag' = VAR a = [Camp Margin AC] VAR p = [Camp Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Camp Margin Tag' = VAR a = [Camp Margin AC] VAR p = [Camp Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 36bb2f46-a364-44d1-a08d-ca03a9444872
 
-	measure 'KPI Spend Ratio Tag' = VAR a = [Spend Ratio AC] VAR p = [Spend Ratio PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Spend Ratio Tag' = VAR a = [Spend Ratio AC] VAR p = [Spend Ratio PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 1349c2f6-c4d7-44b6-a46e-e6cf35b3df4e
 
-	measure 'KPI Camp Daily Tag' = VAR a = [Camp Daily AC] VAR p = [Camp Daily PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
+	measure 'KPI Camp Daily Tag' = VAR a = [Camp Daily AC] VAR p = [Camp Daily PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 35c6907d-b881-4472-be30-e77c04aa17aa
 
-	measure 'KPI OE Margin Tag' = VAR a = [OE Margin AC] VAR p = [OE Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI OE Margin Tag' = VAR a = [OE Margin AC] VAR p = [OE Margin PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: b7dc6551-6dd7-4023-8322-1688fc2694ba
 
-	measure 'KPI Loss Share Tag' = VAR a = [Loss Share AC] VAR p = [Loss Share PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Loss Share Tag' = VAR a = [Loss Share AC] VAR p = [Loss Share PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: db4f431f-f649-4c7a-bbbd-5bb1e60068f8
 
-	measure 'KPI Return Tag' = VAR a = [Return AC] VAR p = [Return PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Return Tag' = VAR a = [Return AC] VAR p = [Return PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: e4ce55ff-15e0-4e8c-9eec-186b245c8c4f
 
-	measure 'KPI Apparel Return Tag' = VAR a = [Apparel Return Rate AC] VAR p = [Apparel Return Rate PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
+	measure 'KPI Apparel Return Tag' = VAR a = [Apparel Return Rate AC] VAR p = [Apparel Return Rate PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( a - p ) * 100, "0.0" ) & " pp vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 7a147f3c-4250-442d-8ce0-eee0364b9096
 
-	measure 'KPI AOV Tag' = VAR a = [AOV AC] VAR p = [AOV PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "no PY to compare", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
+	measure 'KPI AOV Tag' = VAR a = [AOV AC] VAR p = [AOV PY] RETURN IF ( ISBLANK ( a ) || ISBLANK ( p ) || p = 0, "Prior season unavailable", IF ( a >= p, "▲ ", "▼ " ) & FORMAT ( ABS ( DIVIDE ( a - p, ABS ( p ) ) ), "0.0%" ) & " vs PY" )
 		displayFolder: 16 V8\KPI
 		lineageTag: 4d69ed32-6b64-445d-9e91-3e66a3f1a82b
 
@@ -2587,6 +2624,105 @@ table _Measures
 			RETURN IF ( ISBLANK ( _lo ), BLANK (), _lo - MAX ( _span * 0.25, 0.5 ) )
 		displayFolder: 16 V8\Monthly
 		lineageTag: 3a7e8b15-2d94-4c6f-812e-5b9a4d6c0f18
+
+	/// How many of the five More filters dimensions are filtered.
+	measure 'Drawer Filter Count' =
+			VAR f =
+			    {
+			        IF ( ISFILTERED ( FactSales[Customer Segment] ), 1, 0 ),
+			        IF ( ISFILTERED ( DimLocation[City] ), 1, 0 ),
+			        IF ( ISFILTERED ( DimProduct[Category] ), 1, 0 ),
+			        IF ( ISFILTERED ( DimCampaign[Campaign Type] ), 1, 0 ),
+			        IF ( ISFILTERED ( FactSales[Discount Band] ), 1, 0 )
+			    }
+			RETURN COALESCE ( SUMX ( f, [Value] ), 0 )
+		formatString: #,0
+		displayFolder: 15 Redesign
+		lineageTag: 923cf59f-1c1e-4dac-bdb2-b5b1a1bd886d
+
+	/// Dynamic caption for the More filters button so a live selection is visible on the rail while the drawer is closed.
+	measure 'Filters Button Label' = VAR n = [Drawer Filter Count] RETURN IF ( n = 0, "More filters", "More filters  (" & n & ")" )
+		displayFolder: 15 Redesign
+		lineageTag: 72eb928b-873e-4f2b-8220-efe7b414521f
+
+	/// Dynamic caption for the Reset all button.
+	measure 'Reset Button Label' = VAR n = [Drawer Filter Count] RETURN IF ( n = 0, "Reset all", "Reset all  (" & n & ")" )
+		displayFolder: 15 Redesign
+		lineageTag: ceff63e9-c888-46c5-aece-fd57477fe4a8
+
+	/// Companion margin bars: Coral once contribution margin turns negative.
+	measure 'Colour Margin Band' = VAR m = [Margin AC] RETURN SWITCH ( TRUE (), ISBLANK ( m ), "#B5BECC", m < 0, "#EF8354", "#4F5D75" )
+		displayFolder: 16 V8\Discount band
+		lineageTag: 9111b83b-486f-41a9-abc5-d610f647586c
+
+	/// Value-axis start for the margin-by-band companion chart; always includes zero.
+	measure 'Margin Band Start' =
+			VAR mn = MINX ( ALLSELECTED ( FactSales[Discount Band] ), [Margin AC] )
+			VAR mx = MAXX ( ALLSELECTED ( FactSales[Discount Band] ), [Margin AC] )
+			VAR span = MAX ( MAX ( mx, 0 ) - MIN ( mn, 0 ), 0.02 )
+			RETURN MIN ( mn, 0 ) - span * 0.22
+		displayFolder: 16 V8\Discount band
+		lineageTag: e90b0d40-c089-47f9-a5d2-cc9d6c03a127
+
+	/// Value-axis end for the margin-by-band companion chart; always includes zero.
+	measure 'Margin Band End' =
+			VAR mn = MINX ( ALLSELECTED ( FactSales[Discount Band] ), [Margin AC] )
+			VAR mx = MAXX ( ALLSELECTED ( FactSales[Discount Band] ), [Margin AC] )
+			VAR span = MAX ( MAX ( mx, 0 ) - MIN ( mn, 0 ), 0.02 )
+			RETURN MAX ( mx, 0 ) + span * 0.30
+		displayFolder: 16 V8\Discount band
+		lineageTag: 7805b190-17c0-4342-bfd4-93bd6048d764
+
+	/// Row anchor keeping every discount band on the companion chart.
+	measure 'Anchor Margin Band' = IF ( NOT ISBLANK ( [Margin AC] ) || NOT ISBLANK ( [Contribution AC] ), 0 )
+		displayFolder: 16 V8\Discount band
+		lineageTag: e1d9612d-465f-4ab8-8f2d-c4e54b978945
+
+	/// Caption for the margin-by-band companion chart: names the band where margin crosses zero.
+	measure 'Title Margin Band' =
+			VAR b = ADDCOLUMNS ( SUMMARIZE ( FactSales, FactSales[Discount Band], FactSales[DiscountBandSort] ), "@m", [Margin AC] )
+			VAR neg = TOPN ( 1, FILTER ( b, [@m] < 0 ), FactSales[DiscountBandSort], ASC )
+			VAR nb = MAXX ( neg, FactSales[Discount Band] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( nb ),
+			        "Margin crosses zero at " & nb & " (" & FORMAT ( MAXX ( neg, [@m] ), "0.0%;−0.0%" ) & ")",
+			        IF ( COUNTROWS ( b ) = 0, "No sales in this selection", "Margin stays above zero in every band" )
+			    )
+		displayFolder: 16 V8\Discount band
+		lineageTag: fec87b4a-956e-48c6-9936-a7d61aa178c3
+
+	/// Largest single move. Safe lower bound for the four scenarios, because one move alone never double-counts a sales line.
+	measure 'Pot Max k' =
+			VAR v = { [Pot Discount k], [Pot OE k], [Pot Returns k], [Pot NY k] }
+			RETURN MAXX ( FILTER ( v, NOT ISBLANK ( [Value] ) ), [Value] )
+		formatString: #,0.0
+		displayFolder: 15 Redesign\Story\Actions
+		lineageTag: 14ba0730-0f8b-4928-8a7e-650bcb788d2e
+
+	/// How many of the four moves are quantifiable in the current selection.
+	measure 'Pot Move Count' =
+			VAR v = { [Pot Discount k], [Pot OE k], [Pot Returns k], [Pot NY k] }
+			RETURN COALESCE ( COUNTROWS ( FILTER ( v, NOT ISBLANK ( [Value] ) && [Value] > 0 ) ), 0 )
+		formatString: #,0
+		displayFolder: 15 Redesign\Story\Actions
+		lineageTag: ea057c9e-c593-411d-a2c7-f749a067f218
+
+	/// States the overlap between the four moves so the range is not read as a forecast.
+	measure 'Pot Overlap Note' =
+			VAR lo = [Pot Max k]
+			VAR hi = [Pot Total k]
+			VAR n = [Pot Move Count]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( lo ) || n = 0, "No move is quantifiable in this selection.",
+			        n = 1, "One move is quantifiable here: " & FORMAT ( lo, "\€#,0.0\k" ) & " on its own, from CY volumes and margins.",
+			        "Largest single move " & FORMAT ( lo, "\€#,0.0\k" ) & "; all " & n & " added up " & FORMAT ( hi, "\€#,0.0\k" )
+			            & ". Not additive — the 20%+ discount lines behind ACT-01 also hold the New Year, online-electronics and apparel lines behind ACT-02 to ACT-04. Read each as its own scenario."
+			    )
+		displayFolder: 15 Redesign\Story\Actions
+		lineageTag: 171168c6-a70f-4eec-91c7-95a78e9f1b09
 
 	column x
 		isHidden

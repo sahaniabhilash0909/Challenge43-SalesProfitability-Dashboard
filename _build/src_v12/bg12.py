@@ -98,16 +98,29 @@ def hlegend(x, y, w, items):
         else:
             sw = f'<svg width="9" height="9" viewBox="0 0 9 9" style="flex:none;"><rect x="0.5" y="0.5" width="8" height="8" rx="1.8" fill="{sc}"/></svg>'
         parts.append(f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px;">{sw}'
-                     f'<span style="font-size:7.5pt;color:{MUTED};font-family:\'Segoe UI\',sans-serif;">{html_lib.escape(lbl)}</span></span>')
+                     f'<span style="font-size:8pt;color:{MUTED};font-family:\'Segoe UI\',sans-serif;">{html_lib.escape(lbl)}</span></span>')
     return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:18px;'
             f'display:flex;align-items:center;white-space:nowrap;">{"".join(parts)}</div>')
+
+
+def band_split(card, div_y, sub_y):
+    """Hairline + sub-kicker that separate a Discount Depth card's contribution combo (above)
+    from its margin-%-by-band companion strip (below)."""
+    cx, cy, cw, _ = card
+    svg = [rect(cx + 18, cy + div_y, cw - 36, 1, HAIR)]
+    # One row only: kicker left, and the live "Margin crosses zero at ..." caption is a textcard
+    # placed on the right of the same row by build_v12.margin_band_strip.
+    layers = [htxt(cx + 18, cy + sub_y, 190, 18, [
+        ('MARGIN % BY BAND', 7.5, MUTED, 'Segoe UI Semibold', True),
+    ])]
+    return svg, layers
 
 
 def card_kicker_html(card, kicker, note=None, legend=None, leg_y=69):
     cx, cy, cw, _ = card
     runs = [(kicker.upper(), 7.5, MUTED, 'Segoe UI Semibold', True)]
     if note:
-        runs.append(('   ·   ' + note, 7.5, SUBTLE, 'Segoe UI', False))
+        runs.append(('   ·   ' + note, 8, MUTED, 'Segoe UI', False))
     out = [htxt(cx + 18, cy + 11, cw - 36, 18, runs)]
     if legend:
         out.append(hlegend(cx + 18, cy + leg_y, cw - 36, legend))
@@ -192,7 +205,7 @@ def page(key, active, kpis=True):
     s.append(rect(SB_X, 282, SB_IW, 1, SLATE_DARK))
     layers.append(htxt(SB_X, 295, SB_IW, 18, [
         ('SEASON', 7, SUBTLE, 'Segoe UI Semibold', True),
-        ('  none = latest', 6.8, SLATE_200, 'Segoe UI', False),
+        ('  none = latest', 7.5, SLATE_200, 'Segoe UI', False),
     ]))
     layers.append(htxt(SB_X, 445, SB_IW, 18, [('CHANNEL', 7, SUBTLE, 'Segoe UI Semibold', True)]))
     s.append(rect(SB_X, 562, SB_IW, 1, SLATE_DARK))
@@ -211,7 +224,7 @@ def page(key, active, kpis=True):
         s.append(rect(SB_X + 8, iy + 7, 24, 24, SLATE_DARK, rx=6))
         s.append(svg_icon(ic, SB_X + 20, iy + 19, SLATE_100))
 
-    layers.append(htxt(SB_X, 997, SB_IW, 16, [('CREATED BY', 6.5, SUBTLE, 'Segoe UI Semibold', True)]))
+    layers.append(htxt(SB_X, 996, SB_IW, 16, [('CREATED BY', 7, SUBTLE, 'Segoe UI Semibold', True)]))
     layers.append(htxt(SB_X, 1013, SB_IW, 18, [('Abhilash Sahani · 2026', 8, SLATE_100, 'Segoe UI Semibold', False)]))
 
     # Floating Header static kicker & page title + bottom footer
@@ -219,7 +232,7 @@ def page(key, active, kpis=True):
     layers.append(htxt(hx + 18, hy + 8, 860, 18, [(kicker_txt, 7.5, SLATE, 'Segoe UI Semibold', True)]))
     if key != 'profile':
         layers.append(htxt(hx + 18, hy + 25, 860, 38, [(title_txt, 18, INK, 'Segoe UI Semibold', True)]))
-    layers.append(htxt(X0, FOOT_Y + 2, 1260, 18, [(FOOT, 7, MUTED, 'Segoe UI', False)]))
+    layers.append(htxt(X0, FOOT_Y + 2, 1420, 18, [(FOOT, 8, MUTED, 'Segoe UI', False)]))
 
     # Top-right Period badge pill
     px_, py_, pw, ph = PERIOD_PILL
@@ -253,6 +266,9 @@ def page(key, active, kpis=True):
                                    [('━━', SLATE, 'CY'), ('···', PY_BAR, 'PY'), ('●', SLATE, 'Max'), ('●', CORAL, 'Min')], leg_y=69)
         layers += card_kicker_html(CARDS['ch1']['band'], 'DISCOUNT DEPTH', 'kEUR · click › campaigns',
                                    [('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')], leg_y=69)
+        _sv, _lay = band_split(CARDS['ch1']['band'], BAND_DIV_Y, BAND_SUB_Y)
+        s += _sv
+        layers += _lay
         layers += card_kicker_html(CARDS['ch1']['scorecard'] if 'scorecard' in CARDS['ch1'] else CARDS['ch1']['type'],
                                    'CAMPAIGN SCORECARD', 'expand + for events · right-click › Profile',
                                    [('■', SLATE, '30%+ margin'), ('■', SLATE_200, '10–30%'), ('■', CORAL_200, '<0% loss'), ('●', SLATE, 'ΔPY gain'), ('●', CORAL_TEXT, 'ΔPY drop')], leg_y=55)
@@ -263,8 +279,8 @@ def page(key, active, kpis=True):
         layers += card_kicker_html(CARDS['ch2']['cat'], 'PRODUCTS', 'click › subcat › product',
                                    [('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')], leg_y=69)
         layers += card_kicker_html(CARDS['ch2']['donut'], 'SEGMENTS › CHANNELS', 'click segment › channel split')
-        layers += card_kicker_html(CARDS['ch2']['scatter'], 'MARKETS', 'x = discount %, y = margin %',
-                                   [('●', CORAL, 'Berlin (lowest margin)'), ('●', SLATE, 'Other 7 cities')], leg_y=69)
+        layers += card_kicker_html(CARDS['ch2']['scatter'], 'MARKETS', 'x = discount % · y = margin % · all dots same size',
+                                   [('●', CORAL, 'Berlin'), ('●', INK, 'Madrid'), ('●', SLATE, 'other 6 markets')], leg_y=69)
         layers += card_kicker_html(CARDS['ch2']['heat'], 'RETURNS  ·  CATEGORY × CAMPAIGN', 'right-click › Profile',
                                    [('■', SLATE_50, '<6%'), ('■', SLATE_100, '6–10%'), ('■', SLATE_200, '10–15%'), ('■', CORAL_200, '15%+ high return')], leg_y=55)
         layers += card_kicker_html(CARDS['ch2']['chan'], 'CHANNEL › CATEGORY', 'click Online › Electronics',
@@ -273,18 +289,18 @@ def page(key, active, kpis=True):
     elif key == 'ch3':
         cx_, cy_, cw_, ch_ = CARDS['ch3']['callout']
         s.append(rect(cx_, cy_, cw_, ch_, CALLOUT, rx=10, stroke=SILVER, sw=1.5, dash='5 4'))
-        layers.append(htxt(cx_ + 20, cy_ + 16, cw_ - 40, 18, [
-            ('COMBINED INDICATIVE UPSIDE', 7.5, MUTED, 'Segoe UI Semibold', True),
-            ('   ·   per season', 7.5, SUBTLE, 'Segoe UI', False),
-        ]))
-        layers.append(htxt(cx_ + 20, cy_ + 102, cw_ - 40, 48, [
-            ('Projected from CY volumes & margins assuming volumes hold; order of magnitude, not a forecast.', 8.5, BODY, 'Segoe UI', False),
+        # The four moves share sales lines, so this card no longer presents one combined total:
+        # it shows largest-single-move -> arithmetic-sum as a range, and the live Pot Overlap Note
+        # textcard underneath (from build_v12) spells out the overlap.
+        layers.append(htxt(cx_ + 20, cy_ + 13, cw_ - 40, 18, [
+            ('FOUR INDEPENDENT SCENARIOS', 7.5, MUTED, 'Segoe UI Semibold', True),
+            ('   ·   not additive  ·  per season', 8, MUTED, 'Segoe UI', False),
         ]))
 
         ux, uy, uw, uh = CARDS['ch3']['upside_bar']
         s.append(rect(ux, uy, uw, uh, WHITE, rx=10, stroke=HAIR, sw=1))
-        layers += card_kicker_html(CARDS['ch3']['upside_bar'], 'UPSIDE BY MOVE', 'kEUR · CY simulation',
-                                   [('■', SLATE, 'Indicative CY contribution upside (€k)')], leg_y=33)
+        layers += card_kicker_html(CARDS['ch3']['upside_bar'], 'UPSIDE BY MOVE', 'kEUR · each move run on its own',
+                                   [('■', SLATE, 'Indicative CY contribution upside (€k), one move at a time')], leg_y=33)
 
         lx_, ly_, lw_, lh_ = CARDS['ch3']['limits']
         s.append(rect(lx_, ly_, lw_, lh_, WHITE, rx=10, stroke=HAIR, sw=1))
@@ -304,8 +320,8 @@ def page(key, active, kpis=True):
             s.append(rect(ax_ + 736, ay_ + 18, 1, ah_ - 36, HAIR))
             layers.append(htxt(ax_ + 20, ay_ + 22, 68, 20, [(code, 8.5, BODY, 'Consolas', True)], align='center'))
             layers.append(htxt(ax_ + 102, ay_ + 17, 610, 28, [(title, 12, INK, 'Segoe UI Semibold', True)]))
-            layers.append(htxt(ax_ + 758, ay_ + 21, 280, 18, [('INDICATIVE UPSIDE', 7, MUTED, 'Segoe UI Semibold', True)]))
-            layers.append(htxt(ax_ + 758, ay_ + 89, 280, 18, [('PILOT TEST', 7, MUTED, 'Segoe UI Semibold', True)]))
+            layers.append(htxt(ax_ + 758, ay_ + 21, 280, 18, [('INDICATIVE UPSIDE · ONE MOVE ALONE', 7.5, MUTED, 'Segoe UI Semibold', True)]))
+            layers.append(htxt(ax_ + 758, ay_ + 89, 280, 18, [('PILOT TEST', 7.5, MUTED, 'Segoe UI Semibold', True)]))
             layers.append(htxt(ax_ + 758, ay_ + 109, 280, 78, [(test, 9, BODY, 'Segoe UI', False)]))
 
     elif key == 'profile':
@@ -329,6 +345,9 @@ def page(key, active, kpis=True):
                                    [('■', SLATE, 'CY net sales'), ('■', PY_BAR, 'PY net sales')], leg_y=69)
         layers += card_kicker_html(CARDS['profile']['band'], 'DISCOUNT DEPTH', 'kEUR · by discount band',
                                    [('■', SLATE, 'CY contribution'), ('■', PY_BAR, 'PY contribution')], leg_y=69)
+        _sv, _lay = band_split(CARDS['profile']['band'], P_BAND_DIV_Y, P_BAND_SUB_Y)
+        s += _sv
+        layers += _lay
 
     s.append(rect(X0, 1024, MW, 1, HAIR))
     s.append('</g>')
@@ -361,10 +380,10 @@ def tooltip():
         '</svg>',
     ])
     layers = [
-        htxt(20, 71, 154, 16, [('NET SALES · CY', 6.5, MUTED, 'Segoe UI Semibold', True)]),
-        htxt(198, 71, 154, 16, [('CONTRIBUTION · CY', 6.5, MUTED, 'Segoe UI Semibold', True)]),
-        htxt(20, 157, 154, 16, [('MARGIN · CY', 6.5, MUTED, 'Segoe UI Semibold', True)]),
-        htxt(198, 157, 154, 16, [('WEIGHTED DISCOUNT · CY', 6.5, MUTED, 'Segoe UI Semibold', True)]),
+        htxt(20, 71, 154, 16, [('NET SALES · CY', 7, MUTED, 'Segoe UI Semibold', True)]),
+        htxt(198, 71, 154, 16, [('CONTRIBUTION · CY', 7, MUTED, 'Segoe UI Semibold', True)]),
+        htxt(20, 157, 154, 16, [('MARGIN · CY', 7, MUTED, 'Segoe UI Semibold', True)]),
+        htxt(198, 157, 154, 16, [('WEIGHTED DISCOUNT · CY', 7, MUTED, 'Segoe UI Semibold', True)]),
     ]
     return f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;">{svg}{"".join(layers)}</div>', svg
 

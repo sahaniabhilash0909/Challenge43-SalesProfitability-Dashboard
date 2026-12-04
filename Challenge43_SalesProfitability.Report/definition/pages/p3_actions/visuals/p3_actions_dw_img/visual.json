@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_actions_dw_img",
   "position": {
     "x": 0,
     "y": 0,
-    "z": 2800,
+    "z": 2900,
     "height": 1080,
     "width": 1920,
-    "tabOrder": 2800
+    "tabOrder": 2900
   },
   "visual": {
     "visualType": "image",
@@ -180,7 +180,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_campaign_profile_dw_l_cat",
   "position": {
     "x": 1432,
     "y": 384,
-    "z": 3500,
-    "height": 21,
+    "z": 3700,
+    "height": 22,
     "width": 424,
-    "tabOrder": 3500
+    "tabOrder": 3700
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "PRODUCT CATEGORY",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold'",
-                      "fontSize": "7.5pt",
+                      "fontSize": "8pt",
                       "color": "#646B7D",
                       "fontWeight": "bold"
                     }
@@ -174,7 +174,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

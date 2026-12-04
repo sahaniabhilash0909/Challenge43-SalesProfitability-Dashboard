@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_what_why_dw_l_seg",
   "position": {
     "x": 1432,
     "y": 148,
-    "z": 2900,
-    "height": 21,
+    "z": 3100,
+    "height": 22,
     "width": 424,
-    "tabOrder": 2900
+    "tabOrder": 3100
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "CUSTOMER SEGMENT",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold'",
-                      "fontSize": "7.5pt",
+                      "fontSize": "8pt",
                       "color": "#646B7D",
                       "fontWeight": "bold"
                     }
@@ -174,7 +174,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

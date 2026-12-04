@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_campaign_profile_dw_close_r",
   "position": {
     "x": 1880,
     "y": 56,
-    "z": 2800,
+    "z": 3000,
     "height": 984,
     "width": 40,
-    "tabOrder": 2800
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "actionButton",
@@ -278,7 +278,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

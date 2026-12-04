@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_leaks_zc_donut",
   "position": {
     "x": 818,
@@ -104,12 +104,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Net Sales ΔPY%"
+                  "Property": "Net Sales \u0394PY%"
                 }
               },
-              "queryRef": "_Measures.Net Sales ΔPY%",
-              "nativeQueryRef": "Net Sales ΔPY%",
-              "displayName": "Net sales ΔPY%"
+              "queryRef": "_Measures.Net Sales \u0394PY%",
+              "nativeQueryRef": "Net Sales \u0394PY%",
+              "displayName": "Net sales \u0394PY%"
             },
             {
               "field": {
@@ -150,7 +150,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -237,33 +237,38 @@
           }
         }
       ],
-      "license": [
+      "outsideLabels": [
         {
           "properties": {
-            "lastVersionUsed": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'v1.12.103.0'"
+                  "Value": "'''Consolas'''"
                 }
               }
             },
-            "lastVersionUpdated": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "1796358600000D"
+                  "Value": "8.5D"
                 }
               }
-            }
-          }
-        }
-      ],
-      "trialLicense": [
-        {
-          "properties": {
-            "validLicenseProvided": {
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2D3142'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontStyle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'normal'"
                 }
               }
             }

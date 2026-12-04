@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "p2_leaks_kpis",
   "position": {
     "x": 264,
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Return AC",
               "nativeQueryRef": "Return AC",
-              "displayName": "Return rate · all units"
+              "displayName": "Return rate \u00b7 all units"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "_Measures.Apparel Return Rate AC",
               "nativeQueryRef": "Apparel Return Rate AC",
-              "displayName": "Return rate · apparel"
+              "displayName": "Return rate \u00b7 apparel"
             },
             {
               "field": {
@@ -110,6 +110,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "Season Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -313,6 +331,33 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "borderCustom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -624,6 +669,34 @@
                   "Value": "true"
                 }
               }
+            },
+            "topMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "bottomMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "leftMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "rightMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
             }
           },
           "selector": {
@@ -669,7 +742,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -694,7 +767,7 @@
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -757,10 +830,17 @@
                 }
               }
             },
+            "verticalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            },
             "showBlankAs": {
               "expr": {
                 "Literal": {
-                  "Value": "'–'"
+                  "Value": "'\u2013'"
                 }
               }
             },
@@ -985,8 +1065,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.OE Margin AC",
             "id": "ref_d_0",
+            "metadata": "_Measures.OE Margin AC",
             "order": 0
           }
         },
@@ -1013,8 +1093,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.OE Margin AC",
             "id": "ref_p_0",
+            "metadata": "_Measures.OE Margin AC",
             "order": 1
           }
         },
@@ -1041,8 +1121,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Loss Share AC",
             "id": "ref_d_1",
+            "metadata": "_Measures.Loss Share AC",
             "order": 0
           }
         },
@@ -1069,8 +1149,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Loss Share AC",
             "id": "ref_p_1",
+            "metadata": "_Measures.Loss Share AC",
             "order": 1
           }
         },
@@ -1097,8 +1177,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Return AC",
             "id": "ref_d_2",
+            "metadata": "_Measures.Return AC",
             "order": 0
           }
         },
@@ -1125,8 +1205,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Return AC",
             "id": "ref_p_2",
+            "metadata": "_Measures.Return AC",
             "order": 1
           }
         },
@@ -1153,8 +1233,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Apparel Return Rate AC",
             "id": "ref_d_3",
+            "metadata": "_Measures.Apparel Return Rate AC",
             "order": 0
           }
         },
@@ -1181,8 +1261,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Apparel Return Rate AC",
             "id": "ref_p_3",
+            "metadata": "_Measures.Apparel Return Rate AC",
             "order": 1
           }
         },
@@ -1209,8 +1289,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.AOV AC",
             "id": "ref_d_4",
+            "metadata": "_Measures.AOV AC",
             "order": 0
           }
         },
@@ -1237,8 +1317,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.AOV AC",
             "id": "ref_p_4",
+            "metadata": "_Measures.AOV AC",
             "order": 1
           }
         }
@@ -1269,8 +1349,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.OE Margin AC",
-            "id": "ref_d_0"
+            "id": "ref_d_0",
+            "metadata": "_Measures.OE Margin AC"
           }
         },
         {
@@ -1284,8 +1364,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.OE Margin AC",
-            "id": "ref_p_0"
+            "id": "ref_p_0",
+            "metadata": "_Measures.OE Margin AC"
           }
         },
         {
@@ -1299,8 +1379,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Loss Share AC",
-            "id": "ref_d_1"
+            "id": "ref_d_1",
+            "metadata": "_Measures.Loss Share AC"
           }
         },
         {
@@ -1314,8 +1394,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Loss Share AC",
-            "id": "ref_p_1"
+            "id": "ref_p_1",
+            "metadata": "_Measures.Loss Share AC"
           }
         },
         {
@@ -1329,8 +1409,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Return AC",
-            "id": "ref_d_2"
+            "id": "ref_d_2",
+            "metadata": "_Measures.Return AC"
           }
         },
         {
@@ -1344,8 +1424,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Return AC",
-            "id": "ref_p_2"
+            "id": "ref_p_2",
+            "metadata": "_Measures.Return AC"
           }
         },
         {
@@ -1359,8 +1439,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Apparel Return Rate AC",
-            "id": "ref_d_3"
+            "id": "ref_d_3",
+            "metadata": "_Measures.Apparel Return Rate AC"
           }
         },
         {
@@ -1374,8 +1454,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Apparel Return Rate AC",
-            "id": "ref_p_3"
+            "id": "ref_p_3",
+            "metadata": "_Measures.Apparel Return Rate AC"
           }
         },
         {
@@ -1389,8 +1469,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.AOV AC",
-            "id": "ref_d_4"
+            "id": "ref_d_4",
+            "metadata": "_Measures.AOV AC"
           }
         },
         {
@@ -1404,8 +1484,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.AOV AC",
-            "id": "ref_p_4"
+            "id": "ref_p_4",
+            "metadata": "_Measures.AOV AC"
           }
         }
       ],
@@ -1450,7 +1530,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -1463,8 +1543,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.OE Margin AC",
-            "id": "ref_d_0"
+            "id": "ref_d_0",
+            "metadata": "_Measures.OE Margin AC"
           }
         },
         {
@@ -1494,8 +1574,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.OE Margin AC",
-            "id": "ref_d_0"
+            "id": "ref_d_0",
+            "metadata": "_Measures.OE Margin AC"
           }
         },
         {
@@ -1517,7 +1597,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -1533,7 +1613,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8B909E'"
+                      "Value": "'#646B7D'"
                     }
                   }
                 }
@@ -1541,8 +1621,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.OE Margin AC",
-            "id": "ref_p_0"
+            "id": "ref_p_0",
+            "metadata": "_Measures.OE Margin AC"
           }
         },
         {
@@ -1564,7 +1644,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -1577,8 +1657,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Loss Share AC",
-            "id": "ref_d_1"
+            "id": "ref_d_1",
+            "metadata": "_Measures.Loss Share AC"
           }
         },
         {
@@ -1608,8 +1688,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Loss Share AC",
-            "id": "ref_d_1"
+            "id": "ref_d_1",
+            "metadata": "_Measures.Loss Share AC"
           }
         },
         {
@@ -1631,7 +1711,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -1647,7 +1727,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8B909E'"
+                      "Value": "'#646B7D'"
                     }
                   }
                 }
@@ -1655,8 +1735,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Loss Share AC",
-            "id": "ref_p_1"
+            "id": "ref_p_1",
+            "metadata": "_Measures.Loss Share AC"
           }
         },
         {
@@ -1678,7 +1758,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -1691,8 +1771,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Return AC",
-            "id": "ref_d_2"
+            "id": "ref_d_2",
+            "metadata": "_Measures.Return AC"
           }
         },
         {
@@ -1722,8 +1802,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Return AC",
-            "id": "ref_d_2"
+            "id": "ref_d_2",
+            "metadata": "_Measures.Return AC"
           }
         },
         {
@@ -1745,7 +1825,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -1761,7 +1841,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8B909E'"
+                      "Value": "'#646B7D'"
                     }
                   }
                 }
@@ -1769,8 +1849,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Return AC",
-            "id": "ref_p_2"
+            "id": "ref_p_2",
+            "metadata": "_Measures.Return AC"
           }
         },
         {
@@ -1792,7 +1872,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -1805,8 +1885,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Apparel Return Rate AC",
-            "id": "ref_d_3"
+            "id": "ref_d_3",
+            "metadata": "_Measures.Apparel Return Rate AC"
           }
         },
         {
@@ -1836,8 +1916,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Apparel Return Rate AC",
-            "id": "ref_d_3"
+            "id": "ref_d_3",
+            "metadata": "_Measures.Apparel Return Rate AC"
           }
         },
         {
@@ -1859,7 +1939,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -1875,7 +1955,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8B909E'"
+                      "Value": "'#646B7D'"
                     }
                   }
                 }
@@ -1883,8 +1963,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Apparel Return Rate AC",
-            "id": "ref_p_3"
+            "id": "ref_p_3",
+            "metadata": "_Measures.Apparel Return Rate AC"
           }
         },
         {
@@ -1906,7 +1986,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -1919,8 +1999,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.AOV AC",
-            "id": "ref_d_4"
+            "id": "ref_d_4",
+            "metadata": "_Measures.AOV AC"
           }
         },
         {
@@ -1950,8 +2030,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.AOV AC",
-            "id": "ref_d_4"
+            "id": "ref_d_4",
+            "metadata": "_Measures.AOV AC"
           }
         },
         {
@@ -1973,7 +2053,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -1989,7 +2069,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8B909E'"
+                      "Value": "'#646B7D'"
                     }
                   }
                 }
@@ -1997,8 +2077,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.AOV AC",
-            "id": "ref_p_4"
+            "id": "ref_p_4",
+            "metadata": "_Measures.AOV AC"
           }
         }
       ],
@@ -2068,7 +2148,7 @@
             "topMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "4L"
                 }
               }
             },

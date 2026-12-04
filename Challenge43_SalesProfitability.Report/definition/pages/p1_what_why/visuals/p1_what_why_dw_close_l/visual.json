@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_what_why_dw_close_l",
   "position": {
     "x": 0,
     "y": 0,
-    "z": 2400,
+    "z": 2600,
     "height": 1080,
     "width": 1408,
-    "tabOrder": 2400
+    "tabOrder": 2600
   },
   "visual": {
     "visualType": "actionButton",
@@ -278,7 +278,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

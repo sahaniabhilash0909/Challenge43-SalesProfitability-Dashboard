@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_campaign_profile_dw_limits_hdr",
   "position": {
     "x": 1432,
     "y": 70,
-    "z": 4300,
+    "z": 4500,
     "height": 50,
     "width": 424,
-    "tabOrder": 4300
+    "tabOrder": 4500
   },
   "visual": {
     "visualType": "textbox",
@@ -187,7 +187,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

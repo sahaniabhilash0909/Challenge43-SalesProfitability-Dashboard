@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_what_why_scorecard_m",
   "position": {
     "x": 858,
     "y": 701,
-    "z": 2100,
+    "z": 2300,
     "height": 24,
     "width": 1000,
-    "tabOrder": 2100
+    "tabOrder": 2300
   },
   "visual": {
     "visualType": "shape",
@@ -249,6 +249,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

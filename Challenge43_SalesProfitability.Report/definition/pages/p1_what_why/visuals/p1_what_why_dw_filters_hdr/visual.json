@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_what_why_dw_filters_hdr",
   "position": {
     "x": 1432,
     "y": 70,
-    "z": 2800,
+    "z": 3000,
     "height": 50,
     "width": 424,
-    "tabOrder": 2800
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Apply across all chapters  ·  Click outside to close",
+                    "value": "Apply across all chapters  \u00b7  Click outside to close",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
@@ -187,7 +187,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   },
   "isHidden": true
 }

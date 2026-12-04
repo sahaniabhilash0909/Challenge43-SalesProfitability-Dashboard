@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_actions_m0_link",
   "position": {
     "x": 912,
     "y": 316,
-    "z": 1700,
+    "z": 1800,
     "height": 36,
-    "width": 300,
-    "tabOrder": 1700
+    "width": 330,
+    "tabOrder": 1800
   },
   "visual": {
     "visualType": "actionButton",
@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See evidence in Chapter 1  →'"
+                  "Value": "'View discount-band analysis  \u2192'"
                 }
               }
             },
@@ -74,7 +74,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -342,13 +342,14 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open Chapter 1'"
+                  "Value": "'Open Chapter 1 \u00b7 Discount Depth, all bands'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }

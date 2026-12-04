@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_actions_m3_pot",
   "position": {
     "x": 1576,
     "y": 852,
-    "z": 2700,
+    "z": 2800,
     "height": 38,
     "width": 280,
-    "tabOrder": 2700
+    "tabOrder": 2800
   },
   "visual": {
     "visualType": "shape",
@@ -249,6 +249,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": false
   }
 }
