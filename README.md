@@ -5,7 +5,7 @@ Power BI Project (PBIP) entry for **FP20 Analytics & ZoomCharts Challenge 43**, 
 ## Overview
 
 - **Scope:** Three October–January holiday seasons (`2023/24`, `2024/25`, `2025/26`) across 8 European city markets (`7,735` sales lines / `5,406` orders), comparing Actual (`AC`) vs. Prior Year (`PY`) on contribution profit, margin, discounting, and returns.
-- **Architecture:** Pure `#FFFFFF` zero-shadow editorial sheet over `#F2F3F5` outer mat, asymmetric `34.5% / 65.5%` executive rail + analytical canvas split, and two-hue semantic discipline:
+- **Architecture:** 1920×1080 canvas with a dark `#2D3142` navigation sidebar (216 px), a `#F5F6F8` workspace holding a floating header card and white `#FFFFFF` zero-shadow analysis cards, a `#F2F3F5` outer mat, and two-hue semantic discipline:
   - **Blue Slate (`#4F5D75`)**: AC bars, favorable variances, positive bridge lifts, primary actions.
   - **Silver-Grey (`#8B909E` / `#B5BECC`)**: PY reference lines, PY bars, historical context.
   - **Coral Glow (`#EF8354`) / Burnt Coral (`#BA4B1D`)**: Margin erosion, adverse variances, and `15%+` return alerts.
@@ -16,7 +16,7 @@ Power BI Project (PBIP) entry for **FP20 Analytics & ZoomCharts Challenge 43**, 
 - **`2 · Where it leaks` (`p2_leaks`)**: 5 leak KPIs, Category × Campaign Type Returns Heatmap, and **4 ZoomCharts visuals** (Products 3-level Combo Bar, Segments › Channels Donut, Markets Scatter, Channel › Category Combo Bar).
 - **`3 · What to do` (`p3_actions`)**: Dashed four-scenario upside callout (range, not a combined total — the four moves share sales lines), Upside by Move bar chart, analytical guardrails, and `ACT-01`–`ACT-04` recommendation rails whose evidence links name the visual they open and pre-select the recommended channel or category.
 - **`Campaign profile` (`p4_campaign_profile`, drill-through)**: Campaign Event Facts, 4-column P&L bar table, Daily Net Sales columns, and a **ZoomCharts Discount Depth Combo** with the same margin-%-by-band companion strip.
-- **`Snapshot tooltip` (`tt_snapshot`)** + slide-over **`Filters` / `Guide` / `Notes`** drawers via 20 PBIR bookmarks.
+- **`Snapshot tooltip` (`tt_snapshot`)** + slide-over **`Filters` / `Guide` / `Notes`** drawers via 23 PBIR bookmarks (drawer open/close and filter reset on each page, plus three pre-filtered evidence links).
 
 ## Repository Contents
 
